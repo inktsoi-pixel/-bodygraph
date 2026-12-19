@@ -33,12 +33,36 @@ document.querySelectorAll('[data-principle]').forEach((button) => {
 
 form.addEventListener('submit', (event) => {
   event.preventDefault();
-  const date = document.querySelector('#date').value;
-  const time = document.querySelector('#time').value;
-  const place = document.querySelector('#place').value.trim();
+
+  const dateInput = document.querySelector('#date');
+  const timeInput = document.querySelector('#time');
+  const placeInput = document.querySelector('#place');
   const notice = document.querySelector('#notice');
-  if (!date || !time || !place) return;
-  notice.textContent = `Данные введены: ${date}, ${time}, ${place}. Интерфейс пока не выполняет настоящий расчёт — расчётное ядро ещё предстоит подключить. Мы не станем подменять его выдуманным результатом.`;
+  const submitButton = form.querySelector('button[type="submit"]');
+
+  const date = dateInput.value;
+  const time = timeInput.value;
+  const place = placeInput.value.trim();
+
+  // Native required validation normally prevents this handler from running,
+  // but keep an explicit, accessible fallback for browser/webview edge cases.
+  const missing = [
+    [dateInput, date],
+    [timeInput, time],
+    [placeInput, place]
+  ].find(([, value]) => !value);
+
+  if (missing) {
+    notice.dataset.state = 'error';
+    notice.textContent = 'Заполни дату, время и город рождения — без этих данных нельзя даже начать проверку карты.';
+    missing[0].focus();
+    return;
+  }
+
+  notice.dataset.state = 'warning';
+  notice.textContent = `Данные приняты: ${date}, ${time}, ${place}. Но расчёт пока заблокирован: в этой опубликованной версии нет подключённого и проверенного провайдера эфемерид и исторического часового пояса. Мы не будем показывать выдуманный бодиграф. Следующий этап — подключить эти источники и проверить результат на контрольных картах.`;
+  submitButton.blur();
+  notice.scrollIntoView({ behavior: 'smooth', block: 'center' });
 });
 
 // Calculation module is available as engine/bodygraph-core.js.
