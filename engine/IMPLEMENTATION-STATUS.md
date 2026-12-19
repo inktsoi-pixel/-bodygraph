@@ -48,3 +48,9 @@ Color/Tone/Base, переменные/стрелки, крест инкарна�
 - Jovian Archive: словарь Human Design, определение канала как пары активированных ворот: https://jovianarchive.com/pages/human-design-dictionary
 - Astronomy Engine JS API: https://github.com/cosinekitty/astronomy/blob/master/source/js/README.md
 - IANA Time Zone Database: https://www.iana.org/time-zones
+
+## Browser calculation integration (experimental alpha)
+
+The birth form now calls `engine/birth-calculation.js` instead of displaying the former placeholder. It geocodes the entered place with Nominatim, requests an IANA timezone from timeapi.io using coordinates, converts the historical local wall time to UTC with the browser's IANA timezone database, calculates planetary longitudes with the pinned Astronomy Engine 2.1.19 ESM build, solves the 88-degree solar Design Moment, and renders 26 activations plus the preliminary chart summary.
+
+Important limitations remain: the ephemeris package is loaded from esm.sh at runtime (internet/CDN required); geocoding and timezone lookup require external services; mean lunar node is used and is explicitly labelled; the existing channel topology and type/authority rules have not been independently validated against authoritative Human Design reference charts. This is an experimental end-to-end calculation path, NOT a production-verified Human Design calculator. Do not market the output as authoritative until the release checklist is satisfied.
