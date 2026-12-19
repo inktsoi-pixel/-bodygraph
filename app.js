@@ -42,7 +42,8 @@ form.addEventListener('submit', async event => {
   event.preventDefault();
   const date=document.querySelector('#date').value, time=document.querySelector('#time').value, city=document.querySelector('#place').value.trim();
   if (!date || !time || !city) { notice.textContent='Заполни дату, время и город рождения.'; return; }
-  const submit=form.querySelector('button[type="submit"]'); submit.disabled=true; submit.textContent='Рассчитываем…'; notice.textContent='Ищем город, определяем исторический часовой пояс и рассчитываем планетарные положения.';
+  const submit=form.querySelector('button[type="submit"]'); submit.disabled=true; submit.textContent='Рассчитываем…'; notice.textContent='Находим координаты, определяем часовой пояс и рассчитываем положения планет…';
+  document.querySelector('#calculation-result')?.remove();
   try {
     const place=await resolveBirthPlace(city);
     const birthUtc=localBirthToUtc(date,time,place.timeZone);

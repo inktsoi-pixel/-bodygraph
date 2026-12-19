@@ -16,9 +16,9 @@ export function planetaryLongitudes(date) {
   ]) {
     result[name] = Astronomy.Ecliptic(Astronomy.GeoVector(body, date, true)).elon;
   }
-  // EclipticGeoMoon returns a Spherical object whose longitude is `mlon`,
-  // not `elon` (that property belongs to EclipticCoordinates).
-  result.Moon = Astronomy.EclipticGeoMoon(date).mlon;
+  // EclipticGeoMoon returns Spherical {lat, lon, dist}; it is NOT
+  // EclipticCoordinates and therefore does not expose `elon` or `mlon`.
+  result.Moon = Astronomy.EclipticGeoMoon(date).lon;
 
   for (const [name, longitude] of Object.entries(result)) {
     if (!Number.isFinite(longitude)) {
