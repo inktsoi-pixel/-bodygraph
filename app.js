@@ -1,4 +1,4 @@
-import { resolveBirthPlace, localBirthToUtc, calculateFromUtc } from './engine/birth-calculation.js';
+import { resolveBirthPlace, localBirthToUtc, calculateFromUtc } from './engine/birth-calculation.js?v=0.3.5';
 
 const form = document.querySelector('#birth-form');
 const notice = document.querySelector('#notice');

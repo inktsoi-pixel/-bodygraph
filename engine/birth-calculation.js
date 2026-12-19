@@ -1,6 +1,6 @@
 import { localBirthToUtc } from './birth-time.js';
 export { localBirthToUtc } from './birth-time.js';
-import { planetaryLongitudes } from './ephemeris-browser.js';
+import { planetaryLongitudes } from './ephemeris-browser.js?v=0.3.5';
 import { findDesignMoment } from './design-moment.js';
 import { makeActivations, combineActivations } from './activations.js';
 import { buildBodygraph } from './bodygraph-core.js';
