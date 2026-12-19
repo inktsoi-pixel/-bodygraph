@@ -1,0 +1,16 @@
+{
+  "name": "bodygraph",
+  "version": "0.3.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "dev": "python3 -m http.server 4173"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "astronomy-engine": "^2.1.19"
+  }
+}

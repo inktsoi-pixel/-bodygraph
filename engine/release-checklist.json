@@ -1,0 +1,17 @@
+{
+  "project": "BODYGRAPH",
+  "status": "prototype-not-production",
+  "calculation_enabled": false,
+  "astronomy_provider": "astronomy-engine (candidate; not installed or validated in this build)",
+  "node_mode": "unresolved",
+  "coordinate_contract": "geocentric tropical ecliptic longitude; exact convention still to be frozen",
+  "release_gates": [
+    "install and pin ephemeris package",
+    "validate all planetary longitudes against independent ephemerides",
+    "choose and validate true or mean lunar node",
+    "historical IANA timezone conversion and ambiguous-time handling",
+    "20+ reproducible end-to-end control charts",
+    "complete type/authority/profile/definition/incarnation-cross logic",
+    "data-driven SVG renderer and mobile QA"
+  ]
+}
