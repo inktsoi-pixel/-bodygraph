@@ -16,7 +16,15 @@ export function planetaryLongitudes(date) {
   ]) {
     result[name] = Astronomy.Ecliptic(Astronomy.GeoVector(body, date, true)).elon;
   }
-  result.Moon = Astronomy.EclipticGeoMoon(date).elon;
+  // EclipticGeoMoon returns a Spherical object whose longitude is `mlon`,
+  // not `elon` (that property belongs to EclipticCoordinates).
+  result.Moon = Astronomy.EclipticGeoMoon(date).mlon;
+
+  for (const [name, longitude] of Object.entries(result)) {
+    if (!Number.isFinite(longitude)) {
+      throw new Error(`Astronomy Engine returned an invalid longitude for ${name}`);
+    }
+  }
   result['North Node'] = meanNorthNode(date);
   return result;
 }
