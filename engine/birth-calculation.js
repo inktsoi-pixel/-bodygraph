@@ -1,24 +1,4 @@
-import { planetaryLongitudes, solarLongitude } from './ephemeris-browser.js?v=0.3.16';
-import { findDesignMoment } from './design-moment.js';
-import { makeActivations, combineActivations } from './activations.js';
-import { buildBodygraph } from './bodygraph-core.js';
-
-const NOMINATIM = 'https://nominatim.openstreetmap.org/search';
-
-export async function resolveBirthPlace(query) {
-  const url = new URL(NOMINATIM);
-  url.search = new URLSearchParams({ q: query, format: 'jsonv2', limit: '5', addressdetails: '1' });
-  const response = await fetch(url, { headers: { Accept: 'application/json' } });
-  if (!response.ok) throw new Error('Ð¡ÐµÑ€Ð²Ð¸Ñ Ð¿Ð¾Ð¸ÑÐºÐ° Ð³Ð¾Ñ€Ð¾Ð´Ð° Ð²Ñ€ÐµÐ¼ÐµÐ½Ð½Ð¾ Ð½ÐµÐ´Ð¾ÑÑ‚ÑƒÐ¿ÐµÐ½.');
-  const matches = await response.json();
-  if (!matches.length) throw new Error('Ð“Ð¾Ñ€Ð¾Ð´ Ð½Ðµ Ð½Ð°Ð¹Ð´ÐµÐ½. Ð£Ñ‚Ð¾Ñ‡Ð½Ð¸ Ð½Ð°Ð·Ð²Ð°Ð½Ð¸Ðµ Ð¸ ÑÑ‚Ñ€Ð°Ð½Ñƒ.');
-  const match = matches.find(x => /Ð¾Ð´ÐµÑÑÐ°|odesa|odessa/i.test(x.display_name)) || matches[0];
-  const lat = Number(match.lat), lon = Number(match.lon);
-  if (!Number.isFinite(lat) || !Number.isFinite(lon)) throw new Error('ÐÐµ ÑƒÐ´Ð°Ð»Ð¾ÑÑŒ Ð¾Ð¿Ñ€ÐµÐ´ÐµÐ»Ð¸Ñ‚ÑŒ ÐºÐ¾Ð¾Ñ€Ð´Ð¸Ð½Ð°Ñ‚Ñ‹ Ð³Ð¾Ñ€Ð¾Ð´Ð°.');
-  // Use the locally installed coordinate-to-IANA database. It avoids a second
-  // network request; the polygon lookup remains approximate near timezone borders.
-  const lookupTimeZone = globalThis.tzlookup;
-  if (typeof lookupTimeZone !== 'function') throw new Error('ÐÐµ Ð·Ð°Ð³Ñ€ÑƒÐ¶ÐµÐ½Ð° Ð»Ð¾ÐºÐ°Ð»ÑŒÐ½Ð°Ñ Ð±Ð°Ð·Ð° Ñ‡Ð°ÑÐ¾Ð²Ñ‹Ñ… Ð¿Ð¾ÑÑÐ¾Ð². Ð’Ñ‹Ð¿Ð¾Ð»Ð½Ð¸ npm install Ð¸ Ð¾Ð±Ð½Ð¾Ð²Ð¸ ÑÑ‚Ñ€Ð°Ð½Ð¸Ñ†Ñƒ.');
+YªçŠx-®éÜj×¢ëiºÚ+Š§j[h‘éÜ¢éí×M5N‹Z–‹­¦ëeŠw¬Õ¥µÁ½ÉÐìÁ±…¹•Ñ…Éå1½¹¥ÑÕ‘•Ì°Í½±…É1½¹¥ÑÕ‘”ô™É½´€œ¸½•Á¡•µ•É¥Ìµ‰É½ÝÍ•È¹©ÌýØôÀ¸Ì¸Ääœì)¥µÁ½ÉÐì™¥¹‘•Í¥¹5½µ•¹Ðô™É½´€œ¸½‘•Í¥¸µµ½µ•¹Ð¹©ÌýØôÀ¸Ì¸Ääœì)¥µÁ½ÉÐìµ…­•Ñ¥Ù…Ñ¥½¹Ì°½µ‰¥¹•Ñ¥Ù…Ñ¥½¹Ìô™É½´€œ¸½…Ñ¥Ù…Ñ¥½¹Ì¹©ÌýØôÀ¸Ì¸Ääœì)¥µÁ½ÉÐì‰Õ¥±‘	½‘åÉ…Á ô™É½´€œ¸½‰½‘åÉ…Á µ½É”¹©ÌýØôÀ¸Ì¸Ääœì()½¹ÍÐ9=5%9Q%4€ô€¡ÑÑÁÌè¼½¹½µ¥¹…Ñ¥´¹½Á•¹ÍÑÉ••Ñµ…À¹½Éœ½Í•…É œì()•áÁ½ÉÐ…Íå¹Œ™Õ¹Ñ¥½¸É•Í½±Ù•	¥ÉÑ¡A±…”¡ÅÕ•Éä¤ì(€½¹ÍÐÕÉ°€ô¹•ÜUI0¡9=5%9Q%4¤ì(€ÕÉ°¹Í•…É €ô¹•ÜUI1M•…É¡A…É…µÌ¡ìÄèÅÕ•Éä°™½Éµ…Ðè€©Í½¹ØÈœ°±¥µ¥Ðè€œÔœ°…‘‘É•ÍÍ‘•Ñ…¥±Ìè€œÄœô¤ì(€½¹ÍÐÉ•ÍÁ½¹Í”€ô…Ý…¥Ð™•Ñ ¡ÕÉ°°ì¡•…‘•ÉÌèì•ÁÐè€…ÁÁ±¥…Ñ¥½¸½©Í½¸œôô¤ì(€¥˜€ …É•ÍÁ½¹Í”¹½¬¤Ñ¡É½Ü¹•ÜÉÉ½È ŸB‡B×FBËBãFƒBÿBûBãFBëBÀƒBÏBûFBûBÓBÀƒBËFB×BóB×B÷B÷BøƒB÷B×BÓBûFFFBÿB×Bô¸œ¤ì(€½¹ÍÐµ…Ñ¡•Ì€ô…Ý…¥ÐÉ•ÍÁ½¹Í”¹©Í½¸ ¤ì(€¥˜€ …µ…Ñ¡•Ì¹±•¹Ñ ¤Ñ¡É½Ü¹•ÜÉÉ½È ŸBOBûFBûBÐƒB÷BÔƒB÷BÃBçBÓB×Bô¸ƒBFBûFB÷BàƒB÷BÃBßBËBÃB÷BãBÔƒBàƒFFFBÃB÷F¸œ¤ì(€½¹ÍÐµ…Ñ €ôµ…Ñ¡•Ì¹™¥¹¡à€ôø€¿BûBÓB×FFBÁñ½‘•Í…ñ½‘•ÍÍ„½¤¹Ñ•ÍÐ¡à¹‘¥ÍÁ±…å}¹…µ”¤¤ñðµ…Ñ¡•ÍlÁtì(€½¹ÍÐ±…Ð€ô9Õµ‰•È¡µ…Ñ ¹±…Ð¤°±½¸€ô9Õµ‰•È¡µ…Ñ ¹±½¸¤ì(€¥˜€ …9Õµ‰•È¹¥Í¥¹¥Ñ”¡±…Ð¤ñð€…9Õµ‰•È¹¥Í¥¹¥Ñ”¡±½¸¤¤Ñ¡É½Ü¹•ÜÉÉ½È ŸBwBÔƒFBÓBÃBïBûFF0ƒBûBÿFB×BÓB×BïBãFF0ƒBëBûBûFBÓBãB÷BÃFF,ƒBÏBûFBûBÓBÀ¸œ¤ì(€€¼¼UÍ”Ñ¡”±½…±±ä¥¹ÍÑ…±±•½½É‘¥¹…Ñ”µÑ¼µ%9‘…Ñ…‰…Í”¸%Ð…Ù½¥‘Ì„Í•½¹(€€¼¼¹•ÑÝ½É¬É•ÅÕ•ÍÐìÑ¡”Á½±å½¸±½½­ÕÀÉ•µ…¥¹Ì…ÁÁÉ½á¥µ…Ñ”¹•…ÈÑ¥µ•é½¹”‰½É‘•ÉÌ¸(€½¹ÍÐ±½½­ÕÁQ¥µ•i½¹”€ô±½‰…±Q¡¥Ì¹Ñé±½½­ÕÀì(€¥˜€¡ÑåÁ•½˜±½½­ÕÁQ¥µ•i½¹”€„ôô€™Õ¹Ñ¥½¸œ¤Ñ¡É½Ü¹•ÜÉÉ½È ŸBwBÔƒBßBÃBÏFFC[h‘éì¶»§q«^vÐµÐ½Ð° Ð»Ð¾ÐºÐ°Ð»ÑŒÐ½Ð°Ñ Ð±Ð°Ð·Ð° Ñ‡Ð°ÑÐ¾Ð²Ñ‹Ñ… Ð¿Ð¾ÑÑÐ¾Ð². Ð’Ñ‹Ð¿Ð¾Ð»Ð½Ð¸ npm install Ð¸ Ð¾Ð±Ð½Ð¾Ð²Ð¸ ÑÑ‚Ñ€Ð°Ð½Ð¸Ñ†Ñƒ.');
   const timeZone = lookupTimeZone(lat, lon);
   if (!timeZone || !timeZone.includes('/')) throw new Error('ÐÐµ ÑƒÐ´Ð°Ð»Ð¾ÑÑŒ Ð¾Ð¿Ñ€ÐµÐ´ÐµÐ»Ð¸Ñ‚ÑŒ IANA-Ñ‡Ð°ÑÐ¾Ð²Ð¾Ð¹ Ð¿Ð¾ÑÑ Ð´Ð»Ñ ÑÑ‚Ð¾Ð³Ð¾ Ð¼ÐµÑÑ‚Ð°.');
   return { name: match.display_name, lat, lon, timeZone };
@@ -54,6 +34,7 @@ export function calculateFromUtc(birthUtc) {
   const activations = combineActivations(personalityActivations, designActivations);
   return {
     birthUtc, designUtc: design.date, designErrorDegrees: design.errorDegrees,
+    personality: personalityActivations, design: designActivations,
     personalityActivations, designActivations, activations,
     chart: buildBodygraph(activations),
     method: 'Astronomy Engine 2.1.19; Ð³ÐµÐ¾Ñ†ÐµÐ½Ñ‚Ñ€Ð¸Ñ‡ÐµÑÐºÐ¸Ðµ Ñ‚Ñ€Ð¾Ð¿Ð¸Ñ‡ÐµÑÐºÐ¸Ðµ Ð´Ð¾Ð»Ð³Ð¾Ñ‚Ñ‹; ÑÑ€ÐµÐ´Ð½Ð¸Ð¹ Ð¡ÐµÐ²ÐµÑ€Ð½Ñ‹Ð¹ ÑƒÐ·ÐµÐ»'

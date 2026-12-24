@@ -1,4 +1,4 @@
-import { gateAt, PLANETS } from './bodygraph-core.js';
+import { gateAt, PLANETS } from './bodygraph-core.js?v=0.3.19';
 
 export const BODY_ORDER = ['Sun','Earth','North Node','South Node','Moon','Mercury','Venus','Mars','Jupiter','Saturn','Uranus','Neptune','Pluto'];
 
@@ -17,8 +17,23 @@ export function makeActivations(longitudes, chart) {
   };
   return BODY_ORDER.map(planet => ({
     planet, longitude: ((all[planet] % 360) + 360) % 360, chart,
-    ...gateAt(all[planet])
+    ...gateAt(all[planet]),
+    ...substructure(gateAt(all[planet]).degreesIntoGate),
+    fixing: null
   }));
+}
+
+// Six colours per line, six tones per colour, five bases per tone.
+// These fields use the already calculated location inside the gate; gate/line
+// assignment and the planetary longitudes are left untouched.
+function substructure(degreesIntoGate) {
+  const fraction = Math.min(1 - Number.EPSILON, degreesIntoGate / (360 / 64));
+  const position = Math.floor(fraction * 180);
+  return {
+    color: Math.floor(position / 30) + 1,
+    tone: Math.floor(position / 5) % 6 + 1,
+    base: position % 5 + 1
+  };
 }
 
 export function combineActivations(personality, design) {
