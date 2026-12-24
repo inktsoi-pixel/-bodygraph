@@ -1,4 +1,24 @@
-Y™Áäx-ÆÈ‹j◊ù¢Îi∫⁄+äßj[hëÈ‹¢ÈÌ◊M5NãZñã≠¶Îeäw¨’•µ¡Ω…–ÅÏÅ¡±Öπï—Ö…Â1Ωπù•—’ëïÃ∞ÅÕΩ±Ö…1Ωπù•—’ëîÅÙÅô…Ω¥Äú∏Ωï¡°ïµï…•Ãµâ…Ω›Õï»π©Ã˝ÿÙ¿∏Ã∏ƒ‰úÏ)•µ¡Ω…–ÅÏÅô•πëïÕ•ùπ5Ωµïπ–ÅÙÅô…Ω¥Äú∏ΩëïÕ•ù∏µµΩµïπ–π©Ã˝ÿÙ¿∏Ã∏ƒ‰úÏ)•µ¡Ω…–ÅÏÅµÖ≠ïç—•ŸÖ—•ΩπÃ∞ÅçΩµâ•πïç—•ŸÖ—•ΩπÃÅÙÅô…Ω¥Äú∏ΩÖç—•ŸÖ—•ΩπÃπ©Ã˝ÿÙ¿∏Ã∏ƒ‰úÏ)•µ¡Ω…–ÅÏÅâ’•±ë	ΩëÂù…Ö¡†ÅÙÅô…Ω¥Äú∏ΩâΩëÂù…Ö¡†µçΩ…îπ©Ã˝ÿÙ¿∏Ã∏ƒ‰úÏ()çΩπÕ–Å9=5%9Q%4ÄÙÄù°——¡ÃËºΩπΩµ•πÖ—•¥πΩ¡ïπÕ—…ïï—µÖ¿πΩ…úΩÕïÖ…ç†úÏ()ï·¡Ω…–ÅÖÕÂπåÅô’πç—•Ω∏Å…ïÕΩ±Ÿï	•…—°A±Öçî°≈’ï…‰§ÅÏ(ÄÅçΩπÕ–Å’…∞ÄÙÅπï‹ÅUI0°9=5%9Q%4§Ï(ÄÅ’…∞πÕïÖ…ç†ÄÙÅπï‹ÅUI1MïÖ…ç°AÖ…ÖµÃ°ÏÅƒËÅ≈’ï…‰∞ÅôΩ…µÖ–ËÄù©ÕΩπÿ»ú∞Å±•µ•–ËÄú‘ú∞ÅÖëë…ïÕÕëï—Ö•±ÃËÄúƒúÅÙ§Ï(ÄÅçΩπÕ–Å…ïÕ¡ΩπÕîÄÙÅÖ›Ö•–Åôï—ç†°’…∞∞ÅÏÅ°ïÖëï…ÃËÅÏÅççï¡–ËÄùÖ¡¡±•çÖ—•Ω∏Ω©ÕΩ∏úÅÙÅÙ§Ï(ÄÅ•òÄ†Ö…ïÕ¡ΩπÕîπΩ¨§Å—°…Ω‹Åπï‹Å……Ω»†üBáB◊FBÀB„FÉBˇB˚B„FBÎB¿ÉBœB˚FB˚B”B¿ÉBÀFB◊BÛB◊B˜B˜B¯ÉB˜B◊B”B˚FFFBˇB◊BÙ∏ú§Ï(ÄÅçΩπÕ–ÅµÖ—ç°ïÃÄÙÅÖ›Ö•–Å…ïÕ¡ΩπÕîπ©ÕΩ∏†§Ï(ÄÅ•òÄ†ÖµÖ—ç°ïÃπ±ïπù—†§Å—°…Ω‹Åπï‹Å……Ω»†üBOB˚FB˚B–ÉB˜B‘ÉB˜B√BÁB”B◊BÙ∏ÉBèFB˚FB˜B‡ÉB˜B√BﬂBÀB√B˜B„B‘ÉB‡ÉFFFB√B˜F∏ú§Ï(ÄÅçΩπÕ–ÅµÖ—ç†ÄÙÅµÖ—ç°ïÃπô•πê°‡ÄÙ¯ÄøB˚B”B◊FFB¡ÒΩëïÕÖÒΩëïÕÕÑΩ§π—ïÕ–°‡πë•Õ¡±ÖÂ}πÖµî§§ÅÒÅµÖ—ç°ïÕl¡tÏ(ÄÅçΩπÕ–Å±Ö–ÄÙÅ9’µâï»°µÖ—ç†π±Ö–§∞Å±Ω∏ÄÙÅ9’µâï»°µÖ—ç†π±Ω∏§Ï(ÄÅ•òÄ†Ö9’µâï»π•Õ•π•—î°±Ö–§ÅÒÄÖ9’µâï»π•Õ•π•—î°±Ω∏§§Å—°…Ω‹Åπï‹Å……Ω»†üBwB‘ÉFB”B√BÔB˚FF0ÉB˚BˇFB◊B”B◊BÔB„FF0ÉBÎB˚B˚FB”B„B˜B√FF,ÉBœB˚FB˚B”B¿∏ú§Ï(ÄÄººÅUÕîÅ—°îÅ±ΩçÖ±±‰Å•πÕ—Ö±±ïêÅçΩΩ…ë•πÖ—îµ—ºµ%9ÅëÖ—ÖâÖÕî∏Å%–ÅÖŸΩ•ëÃÅÑÅÕïçΩπê(ÄÄººÅπï—›Ω…¨Å…ï≈’ïÕ–ÏÅ—°îÅ¡Ω±ÂùΩ∏Å±ΩΩ≠’¿Å…ïµÖ•πÃÅÖ¡¡…Ω·•µÖ—îÅπïÖ»Å—•µïÈΩπîÅâΩ…ëï…Ã∏(ÄÅçΩπÕ–Å±ΩΩ≠’¡Q•µïiΩπîÄÙÅù±ΩâÖ±Q°•Ãπ—È±ΩΩ≠’¿Ï(ÄÅ•òÄ°—Â¡ïΩòÅ±ΩΩ≠’¡Q•µïiΩπîÄÑÙÙÄùô’πç—•Ω∏ú§Å—°…Ω‹Åπï‹Å……Ω»†üBwB‘ÉBﬂB√BœFFC[hëÈÏ∂ªßq´^v–µ–Ω–∞ –ª–æ–∫–∞–ª—å–Ω–∞—è –±–∞–∑–∞ —á–∞—Å–æ–≤—ã—Ö –ø–æ—è—Å–æ–≤. –í—ã–ø–æ–ª–Ω–∏ npm install –∏ –æ–±–Ω–æ–≤–∏ —Å—Ç—Ä–∞–Ω–∏—Ü—É.');
+import { planetaryLongitudes, solarLongitude } from './ephemeris-browser.js?v=0.3.19';
+import { findDesignMoment } from './design-moment.js?v=0.3.19';
+import { makeActivations, combineActivations } from './activations.js?v=0.3.19';
+import { buildBodygraph } from './bodygraph-core.js?v=0.3.19';
+
+const NOMINATIM = 'https://nominatim.openstreetmap.org/search';
+
+export async function resolveBirthPlace(query) {
+  const url = new URL(NOMINATIM);
+  url.search = new URLSearchParams({ q: query, format: 'jsonv2', limit: '5', addressdetails: '1' });
+  const response = await fetch(url, { headers: { Accept: 'application/json' } });
+  if (!response.ok) throw new Error('–°–µ—Ä–≤–∏—Å –ø–æ–∏—Å–∫–∞ –≥–æ—Ä–æ–¥–∞ –≤—Ä–µ–º–µ–Ω–Ω–æ –Ω–µ–¥–æ—Å—Ç—É–ø–µ–Ω.');
+  const matches = await response.json();
+  if (!matches.length) throw new Error('–ì–æ—Ä–æ–¥ –Ω–µ –Ω–∞–π–¥–µ–Ω. –£—Ç–æ—á–Ω–∏ –Ω–∞–∑–≤–∞–Ω–∏–µ –∏ —Å—Ç—Ä–∞–Ω—É.');
+  const match = matches.find(x => /–æ–¥–µ—Å—Å–∞|odesa|odessa/i.test(x.display_name)) || matches[0];
+  const lat = Number(match.lat), lon = Number(match.lon);
+  if (!Number.isFinite(lat) || !Number.isFinite(lon)) throw new Error('–ù–µ —É–¥–∞–ª–æ—Å—å –æ–ø—Ä–µ–¥–µ–ª–∏—Ç—å –∫–æ–æ—Ä–¥–∏–Ω–∞—Ç—ã –≥–æ—Ä–æ–¥–∞.');
+  // Use the locally installed coordinate-to-IANA database. It avoids a second
+  // network request; the polygon lookup remains approximate near timezone borders.
+  const lookupTimeZone = globalThis.tzlookup;
+  if (typeof lookupTimeZone !== 'function') throw new Error('–ù–µ –∑–∞–≥—Ä—É–∂–µ–Ω–∞ –ª–æ–∫–∞–ª—å–Ω–∞—è –±–∞–∑–∞ —á–∞—Å–æ–≤—ã—Ö –ø–æ—è—Å–æ–≤. –í—ã–ø–æ–ª–Ω–∏ npm install –∏ –æ–±–Ω–æ–≤–∏ —Å—Ç—Ä–∞–Ω–∏—Ü—É.');
   const timeZone = lookupTimeZone(lat, lon);
   if (!timeZone || !timeZone.includes('/')) throw new Error('–ù–µ —É–¥–∞–ª–æ—Å—å –æ–ø—Ä–µ–¥–µ–ª–∏—Ç—å IANA-—á–∞—Å–æ–≤–æ–π –ø–æ—è—Å –¥–ª—è —ç—Ç–æ–≥–æ –º–µ—Å—Ç–∞.');
   return { name: match.display_name, lat, lon, timeZone };
