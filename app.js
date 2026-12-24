@@ -1,6 +1,7 @@
-import { resolveBirthPlace, localBirthToUtc, calculateFromUtc } from './engine/birth-calculation.js?v=0.3.20';
-import { CHANNELS, CENTERS } from './engine/bodygraph-core.js?v=0.3.20';
-import { CENTER_SHAPES, GATE_POINTS, fixedChannelPath } from './engine/bodygraph-layout.js?v=0.3.20';
+import { resolveBirthPlace, localBirthToUtc, calculateFromUtc } from './engine/birth-calculation.js?v=0.3.21';
+import { CHANNELS, CENTERS } from './engine/bodygraph-core.js?v=0.3.21';
+import { CENTER_SHAPES, GATE_POINTS, fixedChannelPath } from './engine/bodygraph-layout.js?v=0.3.21';
+import { GATE_GUIDE, LINE_GUIDE, CENTER_GUIDE, CHART_HELP } from './engine/descriptions.js?v=0.3.21';
 
 const form = document.querySelector('#birth-form');
 const notice = document.querySelector('#notice');
@@ -54,6 +55,15 @@ const planetRu = {
   Moon: 'Луна', Mercury: 'Меркурий', Venus: 'Венера', Mars: 'Марс', Jupiter: 'Юпитер',
   Saturn: 'Сатурн', Uranus: 'Уран', Neptune: 'Нептун', Pluto: 'Плутон'
 };
+const planetRoleRu = {
+  Sun:'главная тема этого столбца', Earth:'опора и уравновешивание темы Солнца',
+  'North Node':'направление среды и опыта во второй части жизни', 'South Node':'привычный фон и среда раннего периода',
+  Moon:'побуждение и движущая сила', Mercury:'то, что стремится быть выраженным',
+  Venus:'ценности и личные правила', Mars:'энергия действия и обучение через опыт',
+  Jupiter:'расширение и принципы', Saturn:'границы, ответственность и проверка',
+  Uranus:'необычный или независимый способ проявления', Neptune:'тема, которая может оставаться неясной',
+  Pluto:'глубокая перестройка и настойчивое внимание'
+};
 function openInfo(title, body, kicker = 'РАЗБОР КАРТЫ') {
   const panel = document.querySelector('#calculation-result #detail-panel') || document.querySelector('#global-detail-panel');
   panel.innerHTML = `<button class="detail-close" type="button" aria-label="Закрыть">×</button><span class="detail-kicker">${escapeHtml(kicker)}</span><h3>${escapeHtml(title)}</h3><div class="detail-copy">${body}</div>`;
@@ -93,11 +103,19 @@ function renderBodygraph(chart, activations) {
     const [x,y] = point;
     return `<g class="gate-mark ${sources ? 'is-active' : ''} ${isInChannel ? 'in-channel' : 'hanging'} ${sourceClass}" data-gate="${gate}" tabindex="${sources?'0':'-1'}" role="${sources?'button':'img'}" aria-label="Ворота ${gate}${sources ? isInChannel ? ', входят в активный канал' : ', висячие' : ''}"><rect x="${x-13}" y="${y-10}" width="26" height="20" rx="7"/><text x="${x}" y="${y+4}">${gate}</text></g>`;
   }).join('');
-  return `<section class="result-layout"><div class="graph-card glass-card"><div class="card-heading"><div><span class="section-kicker">01 / БОДИГРАФ</span><h3>9 центров · 36 каналов · 64 ворот</h3></div><div class="map-legend"><span><i class="legend-dot defined"></i>Определён</span><span><i class="legend-dot open"></i>Открыт</span></div></div><div class="bodygraph-stage"><svg class="bodygraph-svg" viewBox="0 0 600 900" role="img" aria-label="Бодиграф с девятью центрами, 36 каналами и 64 воротами"><defs><linearGradient id="both-channel" x1="0" x2="1"><stop offset="0" stop-color="#9f263c"/><stop offset=".48" stop-color="#9f263c"/><stop offset=".52" stop-color="#26263a"/><stop offset="1" stop-color="#26263a"/></linearGradient></defs><g class="channel-layer">${channels}</g><g class="center-layer">${centers}</g><g class="gate-layer">${gates}</g></svg></div><div class="map-legend channel-legend"><span><i class="line-sample design"></i>Дизайн</span><span><i class="line-sample personality"></i>Личность</span><span><i class="line-sample both"></i>Обе активации</span></div><div class="map-inspector" id="map-inspector"><span>КАРТА</span><b>Выбери центр, канал или активированные ворота</b><p>Здесь показаны только расчётные связи и исходные активации.</p></div></div></section>`;
+  return `<section class="result-layout"><div class="graph-card glass-card"><div class="card-heading"><div><span class="section-kicker">01 / БОДИГРАФ</span><h3>9 центров · 36 каналов · 64 ворот</h3></div><div class="map-legend"><span><i class="legend-dot defined"></i>Определён</span><span><i class="legend-dot open"></i>Открыт</span></div></div><div class="bodygraph-stage"><svg class="bodygraph-svg" viewBox="0 0 600 900" role="img" aria-label="Бодиграф с девятью центрами, 36 каналами и 64 воротами"><defs><linearGradient id="both-channel" x1="0" x2="1"><stop offset="0" stop-color="#9f263c"/><stop offset=".48" stop-color="#9f263c"/><stop offset=".52" stop-color="#26263a"/><stop offset="1" stop-color="#26263a"/></linearGradient></defs><g class="channel-layer">${channels}</g><g class="center-layer">${centers}</g><g class="gate-layer">${gates}</g></svg></div><div class="map-legend channel-legend"><span><i class="line-sample design"></i>Дизайн</span><span><i class="line-sample personality"></i>Личность</span><span><i class="line-sample both"></i>Обе активации</span></div><div class="map-inspector" id="map-inspector"><span>КАРТА</span><b>Выбери центр, канал или активированные ворота</b><p>Закрашен центр — есть полный канал. Цвет линии и ворот показывает, в каком расчёте они активированы.</p></div></div></section>`;
 }
 
-function renderPlanetColumn(title, kind, items) {
-  return `<section class="planet-column ${kind}"><h3>${title}</h3>${items.map(item => `<button class="planet-row" type="button" data-activation="${kind}:${item.planet}" aria-expanded="false"><span class="planet-gate">${item.gate}.${item.line}</span><span class="planet-glyph" aria-hidden="true">${planetGlyph[item.planet]||''}</span><span class="planet-name">${planetRu[item.planet]||item.planet}</span><span class="fixing">${item.fixing==='exalted'?'▲':item.fixing==='detriment'?'▼':''}</span><span class="planet-extra">Цвет ${item.color} · Тон ${item.tone} · База ${item.base} · ${item.longitude.toFixed(5)}°</span></button>`).join('')}</section>`;
+function renderPlanetColumn(title, kind, items, chart) {
+  return `<section class="planet-column ${kind}"><h3>${title}</h3>${items.map(item => {
+    const gateInfo=GATE_GUIDE[item.gate]||['Ворота','Описание для этих ворот пока отсутствует.'];
+    const lineInfo=LINE_GUIDE[item.line]||['Линия',''];
+    const channel=chart.activeChannels.find(ch=>ch.gates.includes(item.gate));
+    const possible=CHANNELS.find(([pair])=>pair.includes(item.gate));
+    const partner=possible?.[0].find(g=>g!==item.gate);
+    const channelText=channel?`Входят в собранный канал ${channel.gates.join('–')} (${channel.centers.map(k=>centerMeta[k][0]).join(' ↔ ')}).`:`Висячие ворота: второй конец канала — ворота ${partner}; они не активированы.`;
+    return `<button class="planet-row" type="button" data-activation="${kind}:${item.planet}" aria-expanded="false"><span class="planet-gate">${item.gate}.${item.line}</span><span class="planet-glyph" aria-hidden="true">${planetGlyph[item.planet]||''}</span><span class="planet-name">${planetRu[item.planet]||item.planet}</span><span class="fixing">${item.fixing==='exalted'?'▲':item.fixing==='detriment'?'▼':''}</span><span class="planet-extra"><strong>Ворота ${item.gate} · ${escapeHtml(gateInfo[0])}</strong><span>${escapeHtml(gateInfo[1])}</span><strong>Линия ${item.line} · ${escapeHtml(lineInfo[0])}</strong><span>${escapeHtml(lineInfo[1])}</span><span>${escapeHtml(channelText)}</span><span>Планета: ${escapeHtml(planetRoleRu[item.planet]||'показывает отдельный аспект активации')}.</span><span class="technical-values">Расчётные параметры: Цвет ${item.color} · Тон ${item.tone} · База ${item.base} · долгота ${item.longitude.toFixed(5)}°.</span></span></button>`;
+  }).join('')}</section>`;
 }
 
 function renderResult(result, place, preliminary = false) {
@@ -107,26 +125,27 @@ function renderResult(result, place, preliminary = false) {
   const strategy = strategyFor(c.type);
   const cross = c.incarnationCross;
   const crossGates=cross?.gates;
-  section.innerHTML = `<div class="result-intro"><span class="section-kicker">${preliminary ? 'ПРЕДВАРИТЕЛЬНАЯ КАРТА · УСЛОВНОЕ ВРЕМЯ 12:00' : 'РАСЧЁТНАЯ КАРТА'}</span><h2>Твоя карта.</h2><p>${escapeHtml(place.name)} · ${escapeHtml(place.timeZone)}</p></div><div class="canonical-summary"><div><small>Type</small><b>${typeRu[c.type]||c.type}</b></div><div><small>Strategy</small><b>${strategy}</b></div><div><small>Inner Authority</small><b>${authorityRu[c.authority]||c.authority}</b></div><div><small>Profile</small><b>${c.profile||'—'}</b></div><div><small>Definition</small><b>${definitionKeyRu[c.definitionType]||c.definitionType}</b></div><div><small>Incarnation Cross</small><b>${cross?.name ? `${crossAngleRu[cross.angle]} · ${escapeHtml(cross.name)}` : '—'}</b><span>${cross?.quarter ? `Четверть: ${quarterRu[cross.quarter]||cross.quarter} · Ворота ${crossGates.personalitySun}/${crossGates.personalityEarth} | ${crossGates.designSun}/${crossGates.designEarth}` : ''}</span></div></div>${renderBodygraph(c,result.activations)}<section class="planet-columns"><div class="planet-columns-title"><span class="section-kicker">02 / ПЛАНЕТАРНЫЕ АКТИВАЦИИ</span><p>Нажми строку, чтобы увидеть Color · Tone · Base и точную долготу.</p></div>${renderPlanetColumn('ДИЗАЙН · КРАСНЫЙ','design',result.design)}${renderPlanetColumn('ЛИЧНОСТЬ · ЧЁРНЫЙ','personality',result.personality)}</section><div class="detail-panel" id="detail-panel" hidden></div><div class="method-note"><span>ИСХОДНЫЕ ДАННЫЕ</span><p>Personality Sun ${result.personality[0].gate}.${result.personality[0].line} · Personality Earth ${result.personality[1].gate}.${result.personality[1].line} · Design Sun ${result.design[0].gate}.${result.design[0].line} · Design Earth ${result.design[1].gate}.${result.design[1].line}. ${escapeHtml(result.method)}. Design moment: ${result.designUtc.toISOString()}.</p></div>`;
+  section.innerHTML = `<div class="result-intro"><span class="section-kicker">${preliminary ? 'ПРЕДВАРИТЕЛЬНАЯ КАРТА · УСЛОВНОЕ ВРЕМЯ 12:00' : 'РАСЧЁТНАЯ КАРТА'}</span><h2>Твоя карта.</h2><p>${escapeHtml(place.name)} · ${escapeHtml(place.timeZone)}</p></div><div class="canonical-summary"><div><small>Тип</small><b>${typeRu[c.type]||c.type}</b></div><div><small>Стратегия</small><b>${strategy}</b></div><div><small>Внутренний авторитет</small><b>${authorityRu[c.authority]||c.authority}</b></div><div><small>Профиль</small><b>${c.profile||'—'}</b></div><div><small>Определённость</small><b>${definitionKeyRu[c.definitionType]||c.definitionType}</b></div><div><small>Инкарнационный крест</small><b>${cross?.name ? `${crossAngleRu[cross.angle]} · ${escapeHtml(cross.name)}` : '—'}</b><span>${cross?.quarter ? `Четверть: ${quarterRu[cross.quarter]||cross.quarter} · Ворота ${crossGates.personalitySun}/${crossGates.personalityEarth} | ${crossGates.designSun}/${crossGates.designEarth}` : ''}</span></div></div><section class="chart-guide"><h3>Как читать результат</h3><div><article><b>Ворота и линии</b><p>${CHART_HELP.gate}</p></article><article><b>Центры и каналы</b><p>${CHART_HELP.centers} ${CHART_HELP.channel}</p></article><article><b>Цвет активации</b><p>${CHART_HELP.planets}</p></article><article><b>Тип, стратегия, профиль</b><p>${CHART_HELP.structure}</p></article></div></section>${renderBodygraph(c,result.activations)}<section class="planet-columns"><div class="planet-columns-title"><span class="section-kicker">02 / ПЛАНЕТАРНЫЕ АКТИВАЦИИ</span><p>Нажми строку — покажу тему ворот, смысл линии и состояние канала.</p></div>${renderPlanetColumn('ДИЗАЙН · КРАСНЫЙ','design',result.design,c)}${renderPlanetColumn('ЛИЧНОСТЬ · ЧЁРНЫЙ','personality',result.personality,c)}</section><div class="detail-panel" id="detail-panel" hidden></div><div class="method-note"><span>ИСХОДНЫЕ ДАННЫЕ</span><p>Personality Sun ${result.personality[0].gate}.${result.personality[0].line} · Personality Earth ${result.personality[1].gate}.${result.personality[1].line} · Design Sun ${result.design[0].gate}.${result.design[0].line} · Design Earth ${result.design[1].gate}.${result.design[1].line}. ${escapeHtml(result.method)}. Design moment: ${result.designUtc.toISOString()}.</p></div>`;
   section.querySelectorAll('[data-map-center]').forEach(button => button.addEventListener('click', () => {
     const key=button.dataset.mapCenter, name=centerMeta[key][0], defined=c.definedCenters.includes(key);
     const centerGates=CENTERS[key];
     const channels=c.activeChannels.filter(ch=>ch.centers.includes(key));
     const items=result.activations.filter(item=>centerGates.includes(item.gate));
     const info=section.querySelector('#map-inspector');
-    info.innerHTML=`<span>ЦЕНТР</span><b>${name} · ${defined?'определён':'открыт'}</b><p>Активированные ворота: ${items.length?items.map(item=>`${item.gate}.${item.line}`).join(', '):'нет'}.</p><p>Полные каналы: ${channels.length?channels.map(ch=>ch.gates.join('–')).join(', '):'нет'}.</p>`;
+    info.innerHTML=`<span>ЦЕНТР · ${defined?'ОПРЕДЕЛЁН':'ОТКРЫТ'}</span><b>${name}</b><p>${escapeHtml(CENTER_GUIDE[key]||'')}</p><p>Активированные ворота: ${items.length?items.map(item=>`${item.gate}.${item.line}`).join(', '):'нет'}.</p><p>Собранные каналы: ${channels.length?channels.map(ch=>ch.gates.join('–')).join(', '):'нет'}.</p>`;
   }));
   section.querySelectorAll('[data-channel-index]').forEach(path => path.addEventListener('click', () => {
     const [gates,centers]=CHANNELS[Number(path.dataset.channelIndex)];
     const channel=c.activeChannels.find(ch=>ch.gates.join('-')===gates.join('-'));
     const info=section.querySelector('#map-inspector');
-    info.innerHTML=`<span>КАНАЛ ${channel?'АКТИВЕН':'НЕ СОБРАН'}</span><b>${gates.join('–')}</b><p>${centerMeta[centers[0]][0]} ↔ ${centerMeta[centers[1]][0]}.</p><p>${gates.map(g=>{const from=result.activations.filter(x=>x.gate===g);return `${g}: ${from.length?from.map(x=>`${planetRu[x.planet]} · ${x.chart==='design'?'Дизайн':'Личность'}`).join(', '):'не активированы'}`}).join(' · ')}</p>`;
+    info.innerHTML=`<span>КАНАЛ · ${channel?'СОБРАН':'НЕ СОБРАН'}</span><b>${gates.join('–')}</b><p>${escapeHtml(CHART_HELP.channel)}</p><p>Соединяет: ${centerMeta[centers[0]][0]} ↔ ${centerMeta[centers[1]][0]}.</p><p>${gates.map(g=>{const from=result.activations.filter(x=>x.gate===g);return `Ворота ${g}: ${from.length?from.map(x=>`${planetRu[x.planet]} · ${x.chart==='design'?'Дизайн':'Личность'}`).join(', '):'не активированы'}`}).join(' · ')}</p>`;
   }));
   section.querySelectorAll('[data-gate]').forEach(node=>node.addEventListener('click',()=>{
     const gate=Number(node.dataset.gate), items=result.activations.filter(x=>x.gate===gate);
     if (!items.length) return;
     const channel=c.activeChannels.find(ch=>ch.gates.includes(gate));
-    section.querySelector('#map-inspector').innerHTML=`<span>ВОРОТА ${channel?'В АКТИВНОМ КАНАЛЕ':'ВИСЯЧИЕ'}</span><b>${gate}</b><p>${items.map(item=>`${planetRu[item.planet]} · ${item.chart==='design'?'Дизайн':'Личность'} · линия ${item.line}`).join(' · ')}.</p><p>${channel?`Канал ${channel.gates.join('–')} · ${channel.centers.map(k=>centerMeta[k][0]).join(' ↔ ')}`:'Полный канал не сформирован: второй конец не активирован.'}</p>`;
+    const [gateTitle,gateText]=GATE_GUIDE[gate]||['Ворота','Описание для этих ворот пока отсутствует.'];
+    section.querySelector('#map-inspector').innerHTML=`<span>ВОРОТА ${channel?'В СОБРАННОМ КАНАЛЕ':'ВИСЯЧИЕ'}</span><b>${gate} · ${escapeHtml(gateTitle)}</b><p>${escapeHtml(gateText)}</p><p>${items.map(item=>`${planetRu[item.planet]} · ${item.chart==='design'?'Дизайн':'Личность'} · линия ${item.line} (${LINE_GUIDE[item.line]?.[0]||''})`).join(' · ')}.</p><p>${channel?`Канал ${channel.gates.join('–')} · ${channel.centers.map(k=>centerMeta[k][0]).join(' ↔ ')}.`:escapeHtml(CHART_HELP.hanging)}</p>`;
   }));
   bindActivationButtons(section,result);
   section.scrollIntoView({behavior:'smooth',block:'start'});
@@ -137,11 +156,13 @@ function bindActivationButtons(section,result) {
     const expanded=button.getAttribute('aria-expanded')==='true';
     button.setAttribute('aria-expanded',String(!expanded));
     button.classList.toggle('is-expanded',!expanded);
+    if (!expanded) button.scrollIntoView({behavior:'smooth',block:'nearest'});
   }));
 }
 
 document.querySelectorAll('[data-center]').forEach(button => button.addEventListener('click', () => {
-  const name = button.dataset.center; openInfo(name, `<p>${escapeHtml(centerMeta[Object.keys(centerMeta).find(k=>centerMeta[k][0]===name)]?.[1] || '')}</p>`, 'ЭНЕРГЕТИЧЕСКИЙ ЦЕНТР');
+  const name = button.dataset.center, key=Object.keys(centerMeta).find(k=>centerMeta[k][0]===name);
+  openInfo(name, `<p>${escapeHtml(CENTER_GUIDE[key]||'')}</p><p class="caution">Это описание термина внутри системы Human Design, а не медицинское или научное заключение.</p>`, 'ЭНЕРГЕТИЧЕСКИЙ ЦЕНТР');
 }));
 document.querySelectorAll('[data-principle]').forEach(button => button.addEventListener('click', () => {
   const [title,description] = button.dataset.principle.split('|');
