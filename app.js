@@ -1,7 +1,7 @@
-import { resolveBirthPlace, localBirthToUtc, calculateFromUtc } from './engine/birth-calculation.js?v=0.3.22';
-import { CHANNELS, CENTERS } from './engine/bodygraph-core.js?v=0.3.22';
-import { CENTER_SHAPES, GATE_POINTS, fixedChannelPath } from './engine/bodygraph-layout.js?v=0.3.22';
-import { GATE_GUIDE, LINE_GUIDE, CENTER_GUIDE, CHART_HELP } from './engine/descriptions.js?v=0.3.22';
+import { resolveBirthPlace, localBirthToUtc, calculateFromUtc } from './engine/birth-calculation.js?v=0.3.23';
+import { CHANNELS, CENTERS } from './engine/bodygraph-core.js?v=0.3.23';
+import { CENTER_SHAPES, GATE_POINTS, fixedChannelPath } from './engine/bodygraph-layout.js?v=0.3.23';
+import { GATE_GUIDE, LINE_GUIDE, CENTER_GUIDE, CHART_HELP } from './engine/descriptions.js?v=0.3.23';
 
 const form = document.querySelector('#birth-form');
 const notice = document.querySelector('#notice');
@@ -45,7 +45,9 @@ function schedulePlaceLookup() {
     showPlaceMessage('Ищу варианты в геобазе…');
     try {
       const url=new URL('https://photon.komoot.io/api/');
-      url.search=new URLSearchParams({q:query,limit:'6',lang:'ru'});
+      // Photon supports de/en/fr, not ru; an unsupported lang returns HTTP 400.
+      // Leave language unset so the geocoder can return results in its default language.
+      url.search=new URLSearchParams({q:query,limit:'6'});
       const response=await fetch(url,{headers:{Accept:'application/json'},signal:controller.signal});
       if(!response.ok) throw new Error('Геобаза временно недоступна. Попробуй ещё раз.');
       const data=await response.json();
