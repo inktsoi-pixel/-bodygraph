@@ -1,27 +1,21 @@
-import { planetaryLongitudes, solarLongitude } from './ephemeris-browser.js?v=0.3.20';
-import { findDesignMoment } from './design-moment.js?v=0.3.20';
-import { makeActivations, combineActivations } from './activations.js?v=0.3.20';
-import { buildBodygraph } from './bodygraph-core.js?v=0.3.20';
+import { planetaryLongitudes, solarLongitude } from './ephemeris-browser.js?v=0.3.22';
+import { findDesignMoment } from './design-moment.js?v=0.3.22';
+import { makeActivations, combineActivations } from './activations.js?v=0.3.22';
+import { buildBodygraph } from './bodygraph-core.js?v=0.3.22';
 
-const NOMINATIM = 'https://nominatim.openstreetmap.org/search';
-
-export async function resolveBirthPlace(query) {
-  const url = new URL(NOMINATIM);
-  url.search = new URLSearchParams({ q: query, format: 'jsonv2', limit: '5', addressdetails: '1' });
-  const response = await fetch(url, { headers: { Accept: 'application/json' } });
-  if (!response.ok) throw new Error('Сервис поиска города временно недоступен.');
-  const matches = await response.json();
-  if (!matches.length) throw new Error('Город не найден. Уточни название и страну.');
-  const match = matches.find(x => /одесса|odesa|odessa/i.test(x.display_name)) || matches[0];
-  const lat = Number(match.lat), lon = Number(match.lon);
+export function resolveBirthPlace(candidate) {
+  if (!candidate || typeof candidate !== 'object') throw new Error('Выбери город из подсказок геобазы.');
+  const lat = Number(candidate.lat), lon = Number(candidate.lon);
   if (!Number.isFinite(lat) || !Number.isFinite(lon)) throw new Error('Не удалось определить координаты города.');
-  // Use the locally installed coordinate-to-IANA database. It avoids a second
-  // network request; the polygon lookup remains approximate near timezone borders.
+  const name = String(candidate.label || '').trim();
+  if (!name) throw new Error('У города нет названия из геобазы. Выбери подсказку ещё раз.');
+  // Coordinates from the selected geocoder result determine the IANA timezone
+  // using the local polygon database, avoiding a fragile second web request.
   const lookupTimeZone = globalThis.tzlookup;
   if (typeof lookupTimeZone !== 'function') throw new Error('Не загружена локальная база часовых поясов. Выполни npm install и обнови страницу.');
   const timeZone = lookupTimeZone(lat, lon);
   if (!timeZone || !timeZone.includes('/')) throw new Error('Не удалось определить IANA-часовой пояс для этого места.');
-  return { name: match.display_name, lat, lon, timeZone };
+  return { name, lat, lon, timeZone };
 }
 
 export function localBirthToUtc(dateText, timeText, timeZone) {

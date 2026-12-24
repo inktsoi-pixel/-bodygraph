@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=0.3.21">
+  <link rel="stylesheet" href="styles.css?v=0.3.22">
 </head>
 <body>
   <div class="ambient ambient-a"></div><div class="ambient ambient-b"></div>
@@ -68,7 +68,7 @@
           <label>Дата рождения<input type="date" id="date" required></label>
           <label>Время рождения<input type="time" id="time" required></label>
           <label class="unknown-time"><input type="checkbox" id="unknown-time"><span><b>Точное время неизвестно</b><small>Можно посмотреть ориентировочную карту. Для расчёта будет использовано условное время 12:00, поэтому часть параметров может измениться.</small></span></label>
-          <label>Город рождения<input type="text" id="place" placeholder="Например, Воронеж" autocomplete="off" required><small class="field-help">Начни вводить город и, если нужно, добавь страну — так проще выбрать правильный часовой пояс.</small></label>
+          <label class="place-field">Город рождения<div class="place-control"><input type="text" id="place" placeholder="Начни вводить город" autocomplete="off" required aria-autocomplete="list" aria-controls="place-results" aria-expanded="false"><div id="place-results" class="place-results" role="listbox" hidden></div></div><small class="field-help">Выбери город из подсказок: сайт возьмёт координаты, а по ним определит часовой пояс.</small><small class="place-attribution">Поиск мест: <a href="https://github.com/komoot/photon" target="_blank" rel="noreferrer">Photon</a> · данные OpenStreetMap</small></label>
           <button class="primary submit" type="submit">Построить карту <span>→</span></button>
           <p class="notice" id="notice" role="status" aria-live="polite">Точное местное время важно для положения планет и некоторых параметров карты.</p>
         </form>
@@ -78,9 +78,9 @@
   </main>
   <div class="detail-panel global-detail" id="global-detail-panel" hidden></div>
   <footer><span>BODYGRAPH © 2026</span><span>Любопытство важнее уверенности.</span></footer>
-  <script src="assets/tz.js?v=0.3.21"></script>
+  <script src="assets/tz.js?v=0.3.22"></script>
   <script type="module">
-    import('./app.js?v=0.3.21').catch(error => {
+    import('./app.js?v=0.3.22').catch(error => {
       console.error('Не удалось запустить расчёт бодиграфа:', error);
       const notice = document.querySelector('#notice');
       if (notice) notice.textContent = `Не удалось загрузить расчёт: ${error.message || 'ошибка модуля'}. Обнови страницу и попробуй снова.`;

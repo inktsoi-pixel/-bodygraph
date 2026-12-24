@@ -1,4 +1,4 @@
-import { gateAt, PLANETS } from './bodygraph-core.js?v=0.3.20';
+import { gateAt, PLANETS } from './bodygraph-core.js?v=0.3.22';
 
 export const BODY_ORDER = ['Sun','Earth','North Node','South Node','Moon','Mercury','Venus','Mars','Jupiter','Saturn','Uranus','Neptune','Pluto'];
 
@@ -23,14 +23,15 @@ export function makeActivations(longitudes, chart) {
   }));
 }
 
-// Six colours per line, six tones per colour, five bases per tone.
-// These fields use the already calculated location inside the gate; gate/line
-// assignment and the planetary longitudes are left untouched.
-function substructure(degreesIntoGate) {
+// Every Line is divided into 6 Colors, each Color into 6 Tones, and each Tone
+// into 5 Bases (6 × 6 × 5 = 180 substeps per Line; 1080 per Gate).
+// The previous implementation used only 180 substeps for the whole Gate,
+// which made Color/Tone/Base wrong even though Gate and Line looked plausible.
+export function substructure(degreesIntoGate) {
   const fraction = Math.min(1 - Number.EPSILON, degreesIntoGate / (360 / 64));
-  const position = Math.floor(fraction * 180);
+  const position = Math.floor(fraction * 1080);
   return {
-    color: Math.floor(position / 30) + 1,
+    color: Math.floor(position / 30) % 6 + 1,
     tone: Math.floor(position / 5) % 6 + 1,
     base: position % 5 + 1
   };
