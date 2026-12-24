@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=0.3.24">
+  <link rel="stylesheet" href="styles.css?v=0.3.25">
 </head>
 <body>
   <div class="ambient ambient-a"></div><div class="ambient ambient-b"></div>
@@ -78,9 +78,9 @@
   </main>
   <div class="detail-panel global-detail" id="global-detail-panel" hidden></div>
   <footer><span>BODYGRAPH © 2026</span><span>Любопытство важнее уверенности.</span></footer>
-  <script src="assets/tz.js?v=0.3.24"></script>
+  <script src="assets/tz.js?v=0.3.25"></script>
   <script type="module">
-    import('./app.js?v=0.3.24').catch(error => {
+    import('./app.js?v=0.3.25').catch(error => {
       console.error('Не удалось запустить расчёт бодиграфа:', error);
       const notice = document.querySelector('#notice');
       if (notice) notice.textContent = `Не удалось загрузить расчёт: ${error.message || 'ошибка модуля'}. Обнови страницу и попробуй снова.`;

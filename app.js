@@ -1,7 +1,7 @@
-import { resolveBirthPlace, localBirthToUtc, calculateFromUtc } from './engine/birth-calculation.js?v=0.3.24';
-import { CHANNELS, CENTERS } from './engine/bodygraph-core.js?v=0.3.24';
-import { CENTER_SHAPES, GATE_POINTS, fixedChannelPath } from './engine/bodygraph-layout.js?v=0.3.24';
-import { GATE_GUIDE, LINE_GUIDE, CENTER_GUIDE, CHART_HELP } from './engine/descriptions.js?v=0.3.24';
+import { resolveBirthPlace, localBirthToUtc, calculateFromUtc } from './engine/birth-calculation.js?v=0.3.25';
+import { CHANNELS, CENTERS } from './engine/bodygraph-core.js?v=0.3.25';
+import { CENTER_SHAPES, GATE_POINTS, fixedChannelPath } from './engine/bodygraph-layout.js?v=0.3.25';
+import { GATE_GUIDE, LINE_GUIDE, CENTER_GUIDE, CHART_HELP } from './engine/descriptions.js?v=0.3.25';
 
 const form = document.querySelector('#birth-form');
 const notice = document.querySelector('#notice');
@@ -214,7 +214,8 @@ function renderBodygraph(chart, activations) {
     const isInChannel = chart.activeChannels.some(ch => ch.gates.includes(Number(gate)));
     const sourceClass = sources?.size === 2 ? 'source-both' : sources?.has('design') ? 'source-design' : sources?.has('personality') ? 'source-personality' : '';
     const [x,y] = point;
-    return `<g class="gate-mark ${sources ? 'is-active' : ''} ${isInChannel ? 'in-channel' : 'hanging'} ${sourceClass}" data-gate="${gate}" tabindex="${sources?'0':'-1'}" role="${sources?'button':'img'}" aria-label="Ворота ${gate}${sources ? isInChannel ? ', входят в активный канал' : ', висячие' : ''}"><rect x="${x-13}" y="${y-10}" width="26" height="20" rx="7"/><text x="${x}" y="${y+4}">${gate}</text></g>`;
+    const compact=gate==='40';
+    return `<g class="gate-mark ${compact?'compact':''} ${sources ? 'is-active' : ''} ${isInChannel ? 'in-channel' : 'hanging'} ${sourceClass}" data-gate="${gate}" tabindex="${sources?'0':'-1'}" role="${sources?'button':'img'}" aria-label="Ворота ${gate}${sources ? isInChannel ? ', входят в активный канал' : ', висячие' : ''}"><rect x="${x-(compact?8:12)}" y="${y-(compact?7:9)}" width="${compact?16:24}" height="${compact?14:18}" rx="7"/><text x="${x}" y="${y+4}">${gate}</text></g>`;
   }).join('');
   return `<section class="result-layout"><div class="graph-card glass-card"><div class="card-heading"><div><span class="section-kicker">01 / БОДИГРАФ</span><h3>9 центров · 36 каналов · 64 ворот</h3></div><div class="map-legend"><span><i class="legend-dot defined"></i>Определён</span><span><i class="legend-dot open"></i>Открыт</span></div></div><div class="bodygraph-stage"><svg class="bodygraph-svg" viewBox="0 0 800 1280" role="img" aria-label="Бодиграф с девятью центрами, 36 каналами и 64 воротами"><defs><linearGradient id="both-channel" x1="0" x2="1"><stop offset="0" stop-color="#9f263c"/><stop offset=".48" stop-color="#9f263c"/><stop offset=".52" stop-color="#26263a"/><stop offset="1" stop-color="#26263a"/></linearGradient><linearGradient id="defined-glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#dcd5f5" stop-opacity=".76"/><stop offset=".55" stop-color="#d5eaf0" stop-opacity=".63"/><stop offset="1" stop-color="#f5e1d8" stop-opacity=".58"/></linearGradient><linearGradient id="open-glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".72"/><stop offset="1" stop-color="#edf0f7" stop-opacity=".56"/></linearGradient></defs><g class="channel-layer">${channels}</g><g class="center-layer">${centers}</g><g class="gate-layer">${gates}</g></svg></div><div class="map-legend channel-legend"><span><i class="line-sample design"></i>Дизайн</span><span><i class="line-sample personality"></i>Личность</span><span><i class="line-sample both"></i>Обе активации</span></div><button class="copy-ai-button" type="button" data-copy-ai>Скопировать для ИИ <span>↗</span></button><span class="copy-ai-status" aria-live="polite"></span><div class="map-inspector" id="map-inspector"><span>КАРТА</span><b>Выбери центр, канал или активированные ворота</b><p>Закрашен центр — есть полный канал. Полоса канала показывает активированные ворота, даже если его второй конец открыт.</p></div></div></section>`;
 }
