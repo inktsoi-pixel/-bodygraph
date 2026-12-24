@@ -1,4 +1,4 @@
-import { planetaryLongitudes, solarLongitude } from './ephemeris-browser.js?v=0.3.15';
+import { planetaryLongitudes, solarLongitude } from './ephemeris-browser.js?v=0.3.16';
 import { findDesignMoment } from './design-moment.js';
 import { makeActivations, combineActivations } from './activations.js';
 import { buildBodygraph } from './bodygraph-core.js';

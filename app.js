@@ -1,8 +1,5 @@
-Warning: truncated output (original token count: 9857)
-Total output lines: 263
-
-import { resolveBirthPlace, localBirthToUtc, calculateFromUtc } from './engine/birth-calculation.js?v=0.3.15';
-import { CHANNELS, CENTERS } from './engine/bodygraph-core.js?v=0.3.15';
+import { resolveBirthPlace, localBirthToUtc, calculateFromUtc } from './engine/birth-calculation.js?v=0.3.16';
+import { CHANNELS, CENTERS } from './engine/bodygraph-core.js?v=0.3.16';
 
 const form = document.querySelector('#birth-form');
 const notice = document.querySelector('#notice');
@@ -92,7 +89,108 @@ const gateMeanings = {
   30: ['Желание пережить опыт', 'Тема сильного желания и эмоционального ожидания будущего опыта.'],
   31: ['Влияние и лидерство', 'Тема голоса, способного направлять группу, когда влияние признают.'],
   32: ['Продолжение и потенциал', 'Тема чувствовать, что имеет шанс сохраниться и развиваться дальше.'],
-  33: ['Уединение и память', 'Тема отойти от событий, осмыслить прошлое и поделитьс…4857 tokens truncated…АКТИВИРОВАННЫЙ КАНАЛ</span><b>${channel.gates[0]}–${channel.gates[1]}</b><p>Связывает центры ${centerMeta[a][0]} и ${centerMeta[b][0]}.</p><p>${escapeHtml(gateSources.join('. '))}.</p>`:`<span>КАНАЛ НЕ СОБРАН</span><b>${centerMeta[a][0]} ↔ ${centerMeta[b][0]}</b><p>Для полного канала нужны оба ворота: ${gates.join(' и ')}. ${escapeHtml(gateSources.join('. '))}.</p>`;
+  33: ['Уединение и память', 'Тема отойти от событий, осмыслить прошлое и поделиться выводами.'],
+  34: ['Сила действия', 'Тема телесной энергии, самостоятельности и способности действовать.'],
+  35: ['Перемены и опыт', 'Тема движения к новому опыту и переменам.'],
+  36: ['Переход через кризис', 'Тема эмоциональной адаптации к неопределённости и новым переживаниям.'],
+  37: ['Взаимность и договорённость', 'Тема взаимной поддержки, принадлежности и семейных договорённостей.'],
+  38: ['Борьба за смысл', 'Тема сопротивляться тому, что кажется лишённым смысла, и отстаивать ценное.'],
+  39: ['Провокация и пробуждение', 'Тема провоцировать эмоциональный отклик и побуждать к движению.'],
+  40: ['Труд и восстановление', 'Тема вкладываться в договорённости и сохранять пространство для отдыха.'],
+  41: ['Предвкушение нового цикла', 'Тема воображать будущий опыт и чувствовать начало нового цикла.'],
+  42: ['Рост и завершение', 'Тема развивать начатые процессы и доводить их до завершения.'],
+  43: ['Необычное понимание', 'Тема личных инсайтов и нестандартного взгляда на задачу.'],
+  44: ['Распознавание образцов', 'Тема замечать повторяющиеся модели поведения и прошлый опыт в настоящем.'],
+  45: ['Общие ресурсы', 'Тема собирать и распределять ресурсы внутри сообщества или группы.'],
+  46: ['Опыт тела', 'Тема телесного присутствия и обучения через непосредственный опыт.'],
+  47: ['Осмысление опыта', 'Тема постепенно находить смысл в разрозненных впечатлениях и воспоминаниях.'],
+  48: ['Глубина и мастерство', 'Тема углублять понимание и искать практичный ответ на задачу.'],
+  49: ['Принципы и перемены', 'Тема эмоциональных принципов, взаимных условий и пересмотра договорённостей.'],
+  50: ['Ценности и ответственность', 'Тема общих ценностей, заботы и ответственности перед группой.'],
+  51: ['Неожиданное начало', 'Тема резкого сдвига, смелого импульса и выхода из привычного состояния.'],
+  52: ['Неподвижность и фокус', 'Тема сдерживать движение, чтобы удерживать внимание на важном.'],
+  53: ['Начало развития', 'Тема запускать процессы и начинать очередной цикл развития.'],
+  54: ['Стремление и рост', 'Тема амбиций, стремления к росту и продвижения вверх.'],
+  55: ['Дух и настроение', 'Тема эмоционального духа, настроения и переживания внутренней свободы.'],
+  56: ['Истории и впечатления', 'Тема превращать впечатления и опыт в истории, которыми можно делиться.'],
+  57: ['Интуиция настоящего', 'Тема мгновенного интуитивного восприятия текущей ситуации.'],
+  58: ['Жизненность и улучшение', 'Тема жизненного тонуса и желания делать процессы лучше.'],
+  59: ['Близость и контакт', 'Тема создавать близость и сокращать дистанцию между людьми.'],
+  60: ['Ограничения и форма', 'Тема встречать ограничения и искать внутри них реальную форму действия.'],
+  61: ['Внутренний вопрос', 'Тема внутреннего поиска и вопросов о том, что остаётся неизвестным.'],
+  62: ['Детали и точность', 'Тема называть детали, упорядочивать факты и выражаться точно.'],
+  63: ['Сомнение и проверка', 'Тема задавать вопросы и проверять, выдерживает ли объяснение проверку.'],
+  64: ['Путаница и образы', 'Тема перерабатывать поток образов и впечатлений, прежде чем сложится смысл.']
+};
+const centerPosition = {
+  Head: [260, 70], Ajna: [260, 190], Throat: [260, 315], G: [260, 445],
+  Heart: [390, 445], Spleen: [115, 445], SolarPlexus: [390, 585], Sacral: [260, 585], Root: [260, 710]
+};
+const channelGeometry = CHANNELS.map(([gates, centers]) => ({ gates, a: centers[0], b: centers[1] }));
+
+function openInfo(title, body, kicker = 'РАЗБОР КАРТЫ') {
+  const panel = document.querySelector('#calculation-result #detail-panel') || document.querySelector('#global-detail-panel');
+  panel.innerHTML = `<button class="detail-close" type="button" aria-label="Закрыть">×</button><span class="detail-kicker">${escapeHtml(kicker)}</span><h3>${escapeHtml(title)}</h3><div class="detail-copy">${body}</div>`;
+  panel.hidden = false;
+  panel.querySelector('.detail-close').addEventListener('click', () => panel.hidden = true);
+  panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+function escapeHtml(value) { return String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function textForCenter(key, defined) {
+  const [name, meaning] = centerMeta[key];
+  return `<p>${escapeHtml(meaning)}</p><p><b>${defined ? 'Определён' : 'Открыт'}</b> в этой карте. ${defined ? 'В системе это трактуется как более постоянная и повторяющаяся тема.' : 'В системе это трактуется как область восприимчивости и изменчивого опыта.'}</p><p class="caution">Это язык Human Design, а не научно установленное описание личности.</p>`;
+}
+function renderBodygraph(chart, activations) {
+  const defined = new Set(chart.definedCenters);
+  const activeChannelPairs = new Set(chart.channels.map(ch => ch.gates.slice().sort((a,b)=>a-b).join('-')));
+  const centerNodes = Object.entries(centerPosition).map(([key, [x,y]], index) => {
+    const [name] = centerMeta[key]; const isDefined = defined.has(key);
+    const icon = ['✧','◇','✦','✳','⬡','◈','▽','✺','⌁'][index];
+    const shape = key === 'Head' || key === 'Ajna' || key === 'G' ? 'diamond' : key === 'Throat' || key === 'Heart' || key === 'Sacral' ? 'rect' : 'triangle';
+    return `<button class="map-center ${shape} ${isDefined ? 'is-defined' : 'is-open'}" style="--x:${x}px;--y:${y}px" data-map-center="${key}" aria-label="${name}: ${isDefined ? 'определён' : 'открыт'}"><span class="map-icon">${icon}</span><span class="map-label">${name}</span><span class="map-state">${isDefined ? 'определён' : 'открыт'}</span></button>`;
+  }).join('');
+  const channelLines = channelGeometry.map(({gates,a,b}, i) => {
+    const [x1,y1] = centerPosition[a], [x2,y2] = centerPosition[b];
+    const active = activeChannelPairs.has(gates.slice().sort((x,y)=>x-y).join('-'));
+    return `<button class="map-channel ${active ? 'channel-active' : ''}" data-channel-index="${i}" style="left:${x1}px;top:${y1}px;width:${Math.hypot(x2-x1,y2-y1)}px;transform:rotate(${Math.atan2(y2-y1,x2-x1)}rad)" aria-label="Канал ${gates[0]}–${gates[1]} между центрами ${centerMeta[a][0]} и ${centerMeta[b][0]}"></button>`;
+  }).join('');
+  const gateButtons = chart.activeGates.slice().sort((a,b)=>a-b).map(gate => {
+    const list = activations.filter(a => a.gate === gate);
+    const [title, meaning] = gateMeanings[gate] || ['Тема ворот', 'Описание пока не добавлено.'];
+    const sources = list.map(item=>`${planetRu[item.planet]||item.planet} · ${item.chart==='personality'?'Личность':'Дизайн'} · линия ${item.line}`).join('; ');
+    return `<button class="gate-chip" type="button" data-gate="${gate}"><strong>Ворота ${gate} · ${escapeHtml(title)}</strong><span class="gate-meaning">${escapeHtml(meaning)}</span><small class="gate-sources">${escapeHtml(sources)}</small><small>${list.length} ${plural(list.length, 'активация', 'активации', 'активаций')} · нажми для подробностей</small></button>`;
+  }).join('');
+  const channelButtons = chart.channels.map(ch => `<button class="channel-chip" type="button" data-channel="${ch.gates.join('-')}">Канал ${ch.gates[0]}–${ch.gates[1]}<span>${ch.centers.map(c=>centerMeta[c][0]).join(' ↔ ')}</span></button>`).join('');
+  return `<section class="result-layout"><div class="graph-card glass-card"><div class="card-heading"><div><span class="section-kicker">01 / КАРТА</span><h3>Твоя энергетическая схема</h3></div><div class="map-legend"><span><i class="legend-dot defined"></i>Определён</span><span><i class="legend-dot open"></i>Открыт</span></div></div><div class="bodygraph-stage"><div class="bodygraph-lines">${channelLines}</div><div class="bodygraph-centers">${centerNodes}</div></div><p class="map-hint">Нажми на центр или линию, чтобы исследовать связь. Наведи курсор на знак, чтобы увидеть название.</p><div class="map-inspector" id="map-inspector"><span>НАВИГАЦИЯ ПО КАРТЕ</span><b>Выбери элемент схемы</b><p>Здесь появится его описание и связанные активации.</p></div></div><aside class="insight-column"><button class="insight-card tone-lilac" data-insight="type"><span class="section-kicker">02 / ТИП</span><h3>${escapeHtml(typeRu[chart.type] || chart.type)}</h3><p>Как в системе описывается способ взаимодействия с жизнью.</p><span class="card-arrow">↗</span></button><button class="insight-card tone-peach" data-insight="strategy"><span class="section-kicker">03 / СТРАТЕГИЯ</span><h3>${strategyFor(chart.type)}</h3><p>Практический ориентир, а не приказ и не гарантия результата.</p><span class="card-arrow">↗</span></button><button class="insight-card tone-blue" data-insight="authority"><span class="section-kicker">04 / АВТОРИТЕТ</span><h3>${escapeHtml(authorityRu[chart.authority] || chart.authority)}</h3><p>Внутренний ориентир принятия решений в рамках системы.</p><span class="card-arrow">↗</span></button><button class="insight-card tone-mint" data-insight="definition"><span class="section-kicker">05 / СВЯЗНОСТЬ</span><h3>${escapeHtml(definitionRu[chart.definition] || chart.definition)}</h3><p>${chart.components.length} ${plural(chart.components.length, 'связная группа', 'связные группы', 'связных групп')} центров.</p><span class="card-arrow">↗</span></button><button class="insight-card tone-yellow" data-insight="profile"><span class="section-kicker">06 / ПРОФИЛЬ</span><h3>${escapeHtml(chart.profile || 'Не определён')}</h3><p>Две линии профиля: сознательная и бессознательная.</p><span class="card-arrow">↗</span></button></aside></section><section class="data-section"><div class="data-block"><div class="data-title"><span class="section-kicker">07 / СВЯЗИ</span><h3>Активированные каналы</h3></div><div class="chip-grid">${channelButtons || '<p>Полных активированных каналов нет.</p>'}</div></div><div class="data-block"><div class="data-title"><span class="section-kicker">08 / ВОРОТА</span><h3>Активированные ворота</h3></div><div class="chip-grid gates-grid">${gateButtons}</div></div><div class="data-block"><div class="data-title"><span class="section-kicker">09 / ПЛАНЕТЫ</span><h3>Активации личности и дизайна</h3></div><div class="activation-tabs"><button class="tab-button active" data-tab="personality">Личность</button><button class="tab-button" data-tab="design">Дизайн</button></div><div class="activation-grid" id="activation-grid">${activationMarkup(activations.filter(a=>a.chart==='personality'))}</div><div class="activation-detail" id="activation-detail" hidden aria-live="polite"></div></div></section>`;
+}
+function plural(n, one, few, many) { const n10=n%10,n100=n%100; return n10===1&&n100!==11?one:n10>=2&&n10<=4&&(n100<12||n100>14)?few:many; }
+function strategyFor(type) { return ({Generator:'Ждать отклика', 'Manifesting Generator':'Ждать отклика, затем информировать', Projector:'Ждать приглашения', Manifestor:'Информировать перед действием', Reflector:'Ждать лунный цикл'})[type] || 'Изучать свой способ взаимодействия'; }
+function activationMarkup(items) { return items.map(a => { const [title, meaning] = gateMeanings[a.gate] || ['Тема ворот', 'Описание пока не добавлено.']; return `<button class="activation-item" type="button" data-activation="${a.chart}:${a.planet}" aria-expanded="false"><span class="planet-name">${planetRu[a.planet] || a.planet}</span><b>Ворота ${a.gate} · ${escapeHtml(title)}</b><span class="activation-meaning">${escapeHtml(meaning)}</span><small>Линия ${a.line} · ${a.longitude.toFixed(3)}°</small></button>`; }).join(''); }
+function renderResult(result, place, preliminary = false) {
+  let section = document.querySelector('#calculation-result');
+  if (!section) { section=document.createElement('section'); section.id='calculation-result'; section.className='result-wrap'; document.querySelector('#birth').after(section); }
+  const c=result.chart;
+  const strategy = strategyFor(c.type);
+  section.innerHTML = `<div class="result-intro"><span class="section-kicker">${preliminary ? 'ПРЕДВАРИТЕЛЬНАЯ КАРТА · УСЛОВНОЕ ВРЕМЯ 12:00' : 'РАСЧЁТНАЯ КАРТА'}</span><h2>Твоя карта.</h2><p>${escapeHtml(place.name)} <span>·</span> ${escapeHtml(place.timeZone)}</p></div><div class="summary-strip"><button data-insight="type"><small>ТИП</small><b>${escapeHtml(typeRu[c.type] || c.type)}</b></button><button data-insight="profile"><small>ПРОФИЛЬ</small><b>${escapeHtml(c.profile || '—')}</b></button><button data-insight="authority"><small>АВТОРИТЕТ</small><b>${escapeHtml(authorityRu[c.authority] || c.authority)}</b></button><button data-insight="definition"><small>ОПРЕДЕЛЁННОСТЬ</small><b>${escapeHtml(definitionRu[c.definition] || c.definition)}</b></button></div>${renderBodygraph(c,result.activations)}<div class="detail-panel" id="detail-panel" hidden></div><div class="method-note"><span>МЕТОД И ОГРАНИЧЕНИЯ</span><p>${escapeHtml(result.method)}. Момент Дизайна: ${result.designUtc.toISOString()}. Ошибка солнечной долготы: ${result.designErrorDegrees.toExponential(2)}°. ${preliminary ? 'Время рождения неизвестно: для этой ориентировочной версии принято 12:00 по местному времени. Тип, профиль, ворота, линии и каналы могут измениться при уточнении времени.' : 'Это экспериментальная реализация, требующая независимой проверки по эталонным картам.'} Human Design не является научно подтверждённой диагностикой или прогнозом.</p></div>`;
+  section.querySelectorAll('[data-map-center]').forEach(button => button.addEventListener('click', () => {
+    const key=button.dataset.mapCenter, [name]=centerMeta[key], isDefined=c.definedCenters.includes(key);
+    const info=section.querySelector('#map-inspector');
+    const gates=CENTERS[key].filter(gate=>c.activeGates.includes(gate));
+    const channels=c.channels.filter(channel=>channel.centers.includes(key));
+    const source=activations.filter(item=>gates.includes(item.gate));
+    const activationText=source.length ? source.map(item=>`${planetRu[item.planet]||item.planet} · ${item.chart==='personality'?'Личность':'Дизайн'} · линия ${item.line}`).join('; ') : 'нет';
+    info.innerHTML=`<span>ЭНЕРГЕТИЧЕСКИЙ ЦЕНТР</span><b>${name} · ${isDefined?'определён':'открыт'}</b><p>${escapeHtml(centerMeta[key][1])}</p><p>${isDefined?'В расчёте центр считается определённым, потому что к нему подключён полный активированный канал.':'В расчёте нет полного активированного канала, который подключает этот центр.'}</p><p><b>Активированные ворота:</b> ${gates.length?gates.join(', '):'нет'}</p><p><b>Каналы:</b> ${channels.length?channels.map(ch=>ch.gates.join('–')).join(', '):'нет'}</p><p><b>Планетарные активации в этих воротах:</b> ${escapeHtml(activationText)}</p>`;
+    section.querySelectorAll('[data-map-center]').forEach(x=>x.classList.toggle('selected',x===button));
+  }));
+  section.querySelectorAll('[data-channel-index]').forEach(button => button.addEventListener('click', () => {
+    const i=Number(button.dataset.channelIndex), {gates,a,b}=channelGeometry[i];
+    const channel=c.channels.find(ch=>ch.gates.slice().sort((x,y)=>x-y).join('-')===gates.slice().sort((x,y)=>x-y).join('-'));
+    const info=section.querySelector('#map-inspector');
+    const gateSources=gates.map(gate=>{
+      const items=activations.filter(item=>item.gate===gate);
+      return `Ворота ${gate}: ${items.length?items.map(item=>`${planetRu[item.planet]||item.planet}, линия ${item.line} (${item.chart==='personality'?'Личность':'Дизайн'})`).join('; '):'активаций нет'}`;
+    });
+    info.innerHTML=channel?`<span>АКТИВИРОВАННЫЙ КАНАЛ</span><b>${channel.gates[0]}–${channel.gates[1]}</b><p>Связывает центры ${centerMeta[a][0]} и ${centerMeta[b][0]}.</p><p>${escapeHtml(gateSources.join('. '))}.</p>`:`<span>КАНАЛ НЕ СОБРАН</span><b>${centerMeta[a][0]} ↔ ${centerMeta[b][0]}</b><p>Для полного канала нужны оба ворота: ${gates.join(' и ')}. ${escapeHtml(gateSources.join('. '))}.</p>`;
   }));
   section.querySelectorAll('[data-gate]').forEach(button=>button.addEventListener('click',()=>{
     const gate=Number(button.dataset.gate), items=result.activations.filter(a=>a.gate===gate);

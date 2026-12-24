@@ -78,6 +78,12 @@
   </main>
   <div class="detail-panel global-detail" id="global-detail-panel" hidden></div>
   <footer><span>BODYGRAPH © 2026</span><span>Любопытство важнее уверенности.</span></footer>
-  <script src="assets/tz.js?v=0.3.15"></script>
-  <script type="module" src="app.js?v=0.3.15"></script>
+  <script src="assets/tz.js?v=0.3.16"></script>
+  <script type="module">
+    import('./app.js?v=0.3.16').catch(error => {
+      console.error('Не удалось запустить расчёт бодиграфа:', error);
+      const notice = document.querySelector('#notice');
+      if (notice) notice.textContent = `Не удалось загрузить расчёт: ${error.message || 'ошибка модуля'}. Обнови страницу и попробуй снова.`;
+    });
+  </script>
 </body></html>
