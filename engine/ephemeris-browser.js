@@ -1,7 +1,7 @@
 // Astronomy Engine adapter. Uses the locally installed browser ESM module.
 // Coordinates: geocentric ecliptic of date for planets; apparent Sun position;
 // mean ascending lunar node (explicitly labelled, not a true-node solution).
-import * as Astronomy from '../node_modules/astronomy-engine/esm/astronomy.js';
+import * as Astronomy from '../assets/astronomy.js';
 
 const BODY = Astronomy.Body;
 const norm = x => ((x % 360) + 360) % 360;

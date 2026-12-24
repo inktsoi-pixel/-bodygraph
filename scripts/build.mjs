@@ -1,4 +1,4 @@
-import { cp, mkdir, readFile, writeFile } from 'node:fs/promises';
+import { cp, mkdir, writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -14,21 +14,6 @@ await cp(join(root, 'engine'), join(output, 'engine'), {
   recursive: true,
   filter: source => !source.endsWith('.md') && !source.endsWith('.json')
 });
-await mkdir(join(output, 'assets'), { recursive: true });
-await cp(
-  join(root, 'node_modules/astronomy-engine/esm/astronomy.js'),
-  join(output, 'assets/astronomy.js')
-);
-await cp(
-  join(root, 'node_modules/@photostructure/tz-lookup/tz.js'),
-  join(output, 'assets/tz.js')
-);
-
-const ephemerisPath = join(output, 'engine/ephemeris-browser.js');
-const ephemerisSource = await readFile(ephemerisPath, 'utf8');
-await writeFile(ephemerisPath, ephemerisSource.replace('../node_modules/astronomy-engine/esm/astronomy.js', '../assets/astronomy.js'));
-const indexPath = join(output, 'index.html');
-const indexSource = await readFile(indexPath, 'utf8');
-await writeFile(indexPath, indexSource.replace('node_modules/@photostructure/tz-lookup/tz.js', 'assets/tz.js'));
+await cp(join(root, 'assets'), join(output, 'assets'), { recursive: true });
 await writeFile(join(output, '.nojekyll'), '');
 console.log('Static site built in dist/');
