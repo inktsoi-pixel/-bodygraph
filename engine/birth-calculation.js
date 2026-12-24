@@ -1,4 +1,4 @@
-import { planetaryLongitudes } from './ephemeris-browser.js?v=0.3.5';
+import { planetaryLongitudes, solarLongitude } from './ephemeris-browser.js?v=0.3.11';
 import { findDesignMoment } from './design-moment.js';
 import { makeActivations, combineActivations } from './activations.js';
 import { buildBodygraph } from './bodygraph-core.js';
@@ -15,12 +15,12 @@ export async function resolveBirthPlace(query) {
   const match = matches.find(x => /одесса|odesa|odessa/i.test(x.display_name)) || matches[0];
   const lat = Number(match.lat), lon = Number(match.lon);
   if (!Number.isFinite(lat) || !Number.isFinite(lon)) throw new Error('Не удалось определить координаты города.');
-  // Ask a coordinate-to-IANA service; never guess a UTC offset from today's offset.
-  const tzResponse = await fetch(`https://timeapi.io/api/timezone/coordinate?latitude=${lat}&longitude=${lon}`);
-  if (!tzResponse.ok) throw new Error('Не удалось определить исторический часовой пояс города.');
-  const tzData = await tzResponse.json();
-  const timeZone = tzData.timeZone || tzData.timezone;
-  if (!timeZone || !timeZone.includes('/')) throw new Error('Сервис не вернул IANA-часовой пояс для этого места.');
+  // Use the locally installed coordinate-to-IANA database. It avoids a second
+  // network request; the polygon lookup remains approximate near timezone borders.
+  const lookupTimeZone = globalThis.tzlookup;
+  if (typeof lookupTimeZone !== 'function') throw new Error('Не загружена локальная база часовых поясов. Выполни npm install и обнови страницу.');
+  const timeZone = lookupTimeZone(lat, lon);
+  if (!timeZone || !timeZone.includes('/')) throw new Error('Не удалось определить IANA-часовой пояс для этого места.');
   return { name: match.display_name, lat, lon, timeZone };
 }
 
@@ -47,7 +47,7 @@ export function localBirthToUtc(dateText, timeText, timeZone) {
 
 export function calculateFromUtc(birthUtc) {
   const birthLongitudes = planetaryLongitudes(birthUtc);
-  const design = findDesignMoment(birthUtc, date => planetaryLongitudes(date).Sun);
+  const design = findDesignMoment(birthUtc, solarLongitude);
   const designLongitudes = planetaryLongitudes(design.date);
   const personalityActivations = makeActivations(birthLongitudes, 'personality');
   const designActivations = makeActivations(designLongitudes, 'design');

@@ -1,14 +1,21 @@
-// Astronomy Engine adapter. Uses the pinned browser ESM build from esm.sh.
+// Astronomy Engine adapter. Uses the locally installed browser ESM module.
 // Coordinates: geocentric ecliptic of date for planets; apparent Sun position;
 // mean ascending lunar node (explicitly labelled, not a true-node solution).
-import * as Astronomy from 'https://esm.sh/astronomy-engine@2.1.19';
+import * as Astronomy from '../node_modules/astronomy-engine/esm/astronomy.js';
 
 const BODY = Astronomy.Body;
 const norm = x => ((x % 360) + 360) % 360;
 
+export function solarLongitude(date) {
+  if (!(date instanceof Date) || !Number.isFinite(date.getTime())) throw new TypeError('Invalid UTC date');
+  const longitude = Astronomy.SunPosition(date).elon;
+  if (!Number.isFinite(longitude)) throw new Error('Astronomy Engine returned an invalid solar longitude');
+  return norm(longitude);
+}
+
 export function planetaryLongitudes(date) {
   if (!(date instanceof Date) || !Number.isFinite(date.getTime())) throw new TypeError('Invalid UTC date');
-  const result = { Sun: Astronomy.SunPosition(date).elon };
+  const result = { Sun: solarLongitude(date) };
   for (const [name, body] of [
     ['Mercury', BODY.Mercury], ['Venus', BODY.Venus], ['Mars', BODY.Mars],
     ['Jupiter', BODY.Jupiter], ['Saturn', BODY.Saturn], ['Uranus', BODY.Uranus],
@@ -16,8 +23,7 @@ export function planetaryLongitudes(date) {
   ]) {
     result[name] = Astronomy.Ecliptic(Astronomy.GeoVector(body, date, true)).elon;
   }
-  // EclipticGeoMoon returns Spherical {lat, lon, dist}; it is NOT
-  // EclipticCoordinates and therefore does not expose `elon` or `mlon`.
+  // EclipticGeoMoon returns Spherical {lat, lon, dist}; its longitude is `lon`.
   result.Moon = Astronomy.EclipticGeoMoon(date).lon;
 
   for (const [name, longitude] of Object.entries(result)) {

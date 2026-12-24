@@ -8,17 +8,17 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=0.3.12">
 </head>
 <body>
   <div class="ambient ambient-a"></div><div class="ambient ambient-b"></div>
-  <header class="topbar"><a class="brand" href="#"><span class="brand-mark">✳</span> BODYGRAPH</a><span class="top-note">A MAP, NOT A VERDICT</span></header>
+  <header class="topbar"><a class="brand" href="#"><span class="brand-mark">✳</span> BODYGRAPH</a><span class="top-note">КАРТА ДЛЯ ИССЛЕДОВАНИЯ</span></header>
   <main>
     <section class="hero">
-      <div class="eyebrow"><span class="pulse"></span> HUMAN DESIGN · INTERACTIVE EXPERIENCE</div>
+      <div class="eyebrow"><span class="pulse"></span> HUMAN DESIGN · ИНТЕРАКТИВНАЯ КАРТА</div>
       <h1>Узнай, как<br><em>ты устроен.</em></h1>
-      <p class="lead">Не очередной тест, который назовёт тебя уникальным и отправит продавать курс. Исследуй символическую карту своей механики — с любопытством и без розовых очков.</p>
-      <a class="primary" href="#birth">Построить бодиграф <span>↗</span></a>
+      <p class="lead">Исследуй символическую карту своей механики.</p>
+      <a class="primary" href="#birth">Построить карту <span>↗</span></a>
       <div class="hero-art" aria-label="Абстрактная схема бодиграфа">
         <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
         <div class="figure">
@@ -36,8 +36,8 @@
             <path d="M180 58 L180 108 L180 170 L180 235 L180 300 L180 380 M180 170 L105 225 L180 300 L255 225 L180 170 M105 225 L105 305 L180 380 L255 305 L255 225" />
           </svg>
         </div>
-        <div class="float-label label-left">64 GATES <b>·</b> 36 CHANNELS</div>
-        <div class="float-label label-right">9 ENERGY CENTERS</div>
+        <div class="float-label label-left">64 ВОРОТ <b>·</b> 36 КАНАЛОВ</div>
+        <div class="float-label label-right">9 ЭНЕРГЕТИЧЕСКИХ ЦЕНТРОВ</div>
         <div class="spark s1">✧</div><div class="spark s2">✦</div><div class="spark s3">·</div>
         <div class="center-info" id="center-info" aria-live="polite">
           <span class="info-kicker">ИНТЕРАКТИВНАЯ КАРТА</span>
@@ -46,36 +46,38 @@
         </div>
       </div>
     </section>
-    <section class="birth-card" id="birth">
-      <div class="section-kicker">01 / НАЧАЛО</div>
-      <h2>Точка отсчёта</h2>
-      <p class="muted">Для расчёта нужны дата, точное время и место рождения. Если время неизвестно, карта может быть неточной.</p>
-      <form id="birth-form">
-        <label>Дата рождения<input type="date" id="date" required></label>
-        <div class="two">
+    <section class="setup" id="birth">
+      <aside class="setup-intro">
+        <span class="free-badge">БЕСПЛАТНО · БЕЗ ПОДПИСКИ</span>
+        <div class="section-kicker">01 / НАЧАЛО</div>
+        <h2>Что будет<br>в твоей карте</h2>
+        <ul class="setup-benefits">
+          <li>Персональная схема девяти центров</li>
+          <li>Тип, стратегия, авторитет и профиль</li>
+          <li>Определённые центры и активированные каналы</li>
+          <li>Что показывает каждый блок и из чего он складывается</li>
+        </ul>
+        <p class="setup-note">Показываем исходные данные расчёта и его ограничения. Human Design — символическая система, а не научный диагноз или прогноз.</p>
+      </aside>
+      <div class="birth-card setup-form-card">
+        <span class="section-kicker">ПЕРВЫЙ ШАГ · ОКОЛО МИНУТЫ</span>
+        <h2>Построй свою карту</h2>
+        <p class="muted">Укажи дату, местное время и город рождения. Пол для расчёта не нужен.</p>
+        <div class="setup-pills" aria-label="Условия расчёта"><span>✓ Без оплаты</span><span>✓ Без регистрации</span><span>✓ Город нужен для часового пояса</span></div>
+        <form id="birth-form">
+          <label>Дата рождения<input type="date" id="date" required></label>
           <label>Время рождения<input type="time" id="time" required></label>
-          <label>Город рождения<input type="text" id="place" placeholder="Например, Воронеж" required></label>
-        </div>
-        <button class="primary submit" type="submit">Продолжить <span>→</span></button>
-        <p class="notice" id="notice" role="status" aria-live="polite">Укажи дату, местное время и город рождения. Расчёт будет выполнен после проверки часового пояса и загрузки эфемерид.</p>
-      </form>
-    </section>
-    <section class="principles">
-      <div><span class="section-kicker">02 / ПРИНЦИП</span><h2>Без сахарной глазури.</h2></div>
-      <div class="principle-grid">
-        <button class="principle-card" type="button" data-principle="Глубже ярлыков|Показываем противоречия и контекст, а не раздаём красивые определения. Сильная сторона без обратной стороны — просто реклама.">
-          <span>01</span><h3>Глубже ярлыков</h3><p>Показываем противоречия и контекст, а не раздаём красивые определения.</p><small>Нажми, чтобы раскрыть ↗</small>
-        </button>
-        <button class="principle-card" type="button" data-principle="Живой язык|Философия, самоирония и иногда крепкое словцо — если оно точнее приличной фразы. Но стиль не должен подменять смысл.">
-          <span>02</span><h3>Живой язык</h3><p>Философия, самоирония и иногда крепкое словцо — если оно точнее приличной фразы.</p><small>Нажми, чтобы раскрыть ↗</small>
-        </button>
-        <button class="principle-card" type="button" data-principle="Без пророчеств|Human Design подаётся как система символической интерпретации, а не научный диагноз или предсказание. Карта не принимает решения за человека.">
-          <span>03</span><h3>Без пророчеств</h3><p>Human Design подаётся как система символической интерпретации, а не научный диагноз или предсказание.</p><small>Нажми, чтобы раскрыть ↗</small>
-        </button>
+          <label class="unknown-time"><input type="checkbox" id="unknown-time"><span><b>Точное время неизвестно</b><small>Можно посмотреть ориентировочную карту. Для расчёта будет использовано условное время 12:00, поэтому часть параметров может измениться.</small></span></label>
+          <label>Город рождения<input type="text" id="place" placeholder="Например, Воронеж" autocomplete="off" required><small class="field-help">Начни вводить город и, если нужно, добавь страну — так проще выбрать правильный часовой пояс.</small></label>
+          <button class="primary submit" type="submit">Построить карту <span>→</span></button>
+          <p class="notice" id="notice" role="status" aria-live="polite">Точное местное время важно для положения планет и некоторых параметров карты.</p>
+        </form>
       </div>
-      <div class="principle-detail" id="principle-detail" hidden aria-live="polite"></div>
     </section>
+
   </main>
-  <footer><span>BODYGRAPH © 2026</span><span>Curiosity over certainty.</span></footer>
-  <script type="module" src="app.js?v=0.3.5"></script>
+  <div class="detail-panel global-detail" id="global-detail-panel" hidden></div>
+  <footer><span>BODYGRAPH © 2026</span><span>Любопытство важнее уверенности.</span></footer>
+  <script src="node_modules/@photostructure/tz-lookup/tz.js?v=0.3.11"></script>
+  <script type="module" src="app.js?v=0.3.12"></script>
 </body></html>

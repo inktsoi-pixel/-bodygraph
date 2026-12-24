@@ -1,11 +1,12 @@
 {
   "name": "bodygraph",
-  "version": "0.3.4",
+  "version": "0.3.6",
   "private": true,
   "type": "module",
   "scripts": {
     "test": "node --test",
-    "dev": "python3 -m http.server 4173"
+    "dev": "python3 -m http.server 4173",
+    "build": "node scripts/build.mjs"
   },
   "engines": {
     "node": ">=20"
