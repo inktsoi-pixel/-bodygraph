@@ -1,4 +1,4 @@
-import { gateAt, PLANETS } from './bodygraph-core.js?v=0.3.23';
+import { gateAt, PLANETS } from './bodygraph-core.js?v=0.3.24';
 
 export const BODY_ORDER = ['Sun','Earth','North Node','South Node','Moon','Mercury','Venus','Mars','Jupiter','Saturn','Uranus','Neptune','Pluto'];
 

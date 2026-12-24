@@ -1,7 +1,7 @@
-import { resolveBirthPlace, localBirthToUtc, calculateFromUtc } from './engine/birth-calculation.js?v=0.3.23';
-import { CHANNELS, CENTERS } from './engine/bodygraph-core.js?v=0.3.23';
-import { CENTER_SHAPES, GATE_POINTS, fixedChannelPath } from './engine/bodygraph-layout.js?v=0.3.23';
-import { GATE_GUIDE, LINE_GUIDE, CENTER_GUIDE, CHART_HELP } from './engine/descriptions.js?v=0.3.23';
+import { resolveBirthPlace, localBirthToUtc, calculateFromUtc } from './engine/birth-calculation.js?v=0.3.24';
+import { CHANNELS, CENTERS } from './engine/bodygraph-core.js?v=0.3.24';
+import { CENTER_SHAPES, GATE_POINTS, fixedChannelPath } from './engine/bodygraph-layout.js?v=0.3.24';
+import { GATE_GUIDE, LINE_GUIDE, CENTER_GUIDE, CHART_HELP } from './engine/descriptions.js?v=0.3.24';
 
 const form = document.querySelector('#birth-form');
 const notice = document.querySelector('#notice');
@@ -143,6 +143,41 @@ function openInfo(title, body, kicker = 'РАЗБОР КАРТЫ') {
 function escapeHtml(value) { return String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
 function plural(n, one, few, many) { const n10=n%10,n100=n%100; return n10===1&&n100!==11?one:n10>=2&&n10<=4&&(n100<12||n100>14)?few:many; }
 function strategyFor(type) { return ({generator:'Ждать отклика',manifesting_generator:'Ждать отклика, затем информировать',projector:'Ждать приглашения',manifestor:'Информировать перед действием',reflector:'Ждать лунный цикл'})[type] || '—'; }
+function buildAiCopyText(result) {
+  const activationLines = items => items.map(item => `${planetRu[item.planet]||item.planet}: ворота ${item.gate}, линия ${item.line}`);
+  return [
+    'МОЙ БОДИГРАФ · ДАННЫЕ ДЛЯ РАЗБОРА',
+    'Чёрный столбец — Личность, сознательные активации на момент рождения.',
+    'Красный столбец — Дизайн, бессознательные активации примерно за 88° до рождения.',
+    '',
+    'ЛИЧНОСТЬ · ЧЁРНЫЙ СТОЛБЕЦ · СОЗНАТЕЛЬНОЕ',
+    ...activationLines(result.personality),
+    '',
+    'ДИЗАЙН · КРАСНЫЙ СТОЛБЕЦ · БЕССОЗНАТЕЛЬНОЕ',
+    ...activationLines(result.design),
+    '',
+    'ЗАПРОС ДЛЯ РАЗБОРА',
+    'Сделай подробный и понятный разбор этих активаций Human Design. Перед тем как объяснять конкретные ворота и линии, проверь их значения по актуальным веб-источникам и укажи ссылки на источники. Не полагайся только на память и не подменяй проверку общими фразами.',
+    'Для каждой активации объясни отдельно: тему ворот, смысл указанной линии именно в этих воротах, роль планеты, и что меняет её положение в сознательном (чёрном) или бессознательном (красном) столбце. Затем аккуратно покажи связи между активациями, но не смешивай разные ворота в один общий шаблон.',
+    'Пиши простыми словами, но содержательно. Разделяй подтверждённые описания источников и интерпретацию системы. Если не находишь надёжного подтверждения или источники расходятся, прямо скажи об этом и уточни, что нужно проверить. Не выдавай Human Design за научный диагноз или доказанное описание личности.'
+  ].join('\n');
+}
+async function copyText(text) {
+  if (navigator.clipboard?.writeText) {
+    await navigator.clipboard.writeText(text);
+    return;
+  }
+  const textarea=document.createElement('textarea');
+  textarea.value=text;
+  textarea.setAttribute('readonly','');
+  textarea.style.position='fixed';
+  textarea.style.opacity='0';
+  document.body.append(textarea);
+  textarea.select();
+  const copied=document.execCommand('copy');
+  textarea.remove();
+  if (!copied) throw new Error('Буфер обмена недоступен.');
+}
 function renderBodygraph(chart, activations) {
   const activeByGate = new Map();
   for (const item of activations) {
@@ -153,9 +188,18 @@ function renderBodygraph(chart, activations) {
     const active = chart.activeChannels.find(x => x.gates.join('-') === gates.join('-'));
     const designComplete = gates.every(g => activeByGate.get(g)?.has('design'));
     const personalityComplete = gates.every(g => activeByGate.get(g)?.has('personality'));
-    const colorClass = !active ? '' : designComplete && personalityComplete ? 'channel-both' : designComplete ? 'channel-design' : personalityComplete ? 'channel-personality' : 'channel-both';
+    const activeEnds = gates.map(g => activeByGate.has(g));
+    const partialIndex = active ? -1 : activeEnds.findIndex(Boolean);
+    const partialSources = partialIndex < 0 ? null : activeByGate.get(gates[partialIndex]);
+    const colorClass = active
+      ? designComplete && personalityComplete ? 'channel-both' : designComplete ? 'channel-design' : personalityComplete ? 'channel-personality' : 'channel-both'
+      : partialSources?.size === 2 ? 'channel-both'
+        : partialSources?.has('design') ? 'channel-design'
+          : partialSources?.has('personality') ? 'channel-personality' : '';
     const d = fixedChannelPath(gates);
-    return `<path class="channel-base ${active ? 'is-active' : ''}" d="${d}"/><path class="channel-ink ${colorClass}" data-channel-index="${index}" d="${d}" tabindex="${active ? '0' : '-1'}" role="${active ? 'button' : 'img'}" aria-label="Канал ${gates.join('–')}: ${active ? 'активен' : 'не собран'}"/>`;
+    const partialAttrs = partialIndex < 0 ? '' : `pathLength="100" stroke-dasharray="50 50" stroke-dashoffset="${partialIndex===0?'0':'-50'}"`;
+    const channelState = active ? 'собран' : partialIndex >= 0 ? `активированы только ворота ${gates[partialIndex]}` : 'не собран';
+    return `<path class="channel-base ${active ? 'is-active' : ''}" d="${d}"/><path class="channel-ink ${colorClass} ${partialIndex>=0?'is-partial':''}" data-channel-index="${index}" d="${d}" ${partialAttrs} tabindex="${active||partialIndex>=0?'0':'-1'}" role="${active||partialIndex>=0?'button':'img'}" aria-label="Канал ${gates.join('–')}: ${channelState}"/>`;
   }).join('');
   const centers = Object.entries(CENTER_SHAPES).map(([key,shape]) => {
     const isDefined = chart.definedCenters.includes(key);
@@ -172,7 +216,7 @@ function renderBodygraph(chart, activations) {
     const [x,y] = point;
     return `<g class="gate-mark ${sources ? 'is-active' : ''} ${isInChannel ? 'in-channel' : 'hanging'} ${sourceClass}" data-gate="${gate}" tabindex="${sources?'0':'-1'}" role="${sources?'button':'img'}" aria-label="Ворота ${gate}${sources ? isInChannel ? ', входят в активный канал' : ', висячие' : ''}"><rect x="${x-13}" y="${y-10}" width="26" height="20" rx="7"/><text x="${x}" y="${y+4}">${gate}</text></g>`;
   }).join('');
-  return `<section class="result-layout"><div class="graph-card glass-card"><div class="card-heading"><div><span class="section-kicker">01 / БОДИГРАФ</span><h3>9 центров · 36 каналов · 64 ворот</h3></div><div class="map-legend"><span><i class="legend-dot defined"></i>Определён</span><span><i class="legend-dot open"></i>Открыт</span></div></div><div class="bodygraph-stage"><svg class="bodygraph-svg" viewBox="0 0 800 1280" role="img" aria-label="Бодиграф с девятью центрами, 36 каналами и 64 воротами"><defs><linearGradient id="both-channel" x1="0" x2="1"><stop offset="0" stop-color="#9f263c"/><stop offset=".48" stop-color="#9f263c"/><stop offset=".52" stop-color="#26263a"/><stop offset="1" stop-color="#26263a"/></linearGradient></defs><g class="channel-layer">${channels}</g><g class="center-layer">${centers}</g><g class="gate-layer">${gates}</g></svg></div><div class="map-legend channel-legend"><span><i class="line-sample design"></i>Дизайн</span><span><i class="line-sample personality"></i>Личность</span><span><i class="line-sample both"></i>Обе активации</span></div><div class="map-inspector" id="map-inspector"><span>КАРТА</span><b>Выбери центр, канал или активированные ворота</b><p>Закрашен центр — есть полный канал. Цвет линии и ворот показывает, в каком расчёте они активированы.</p></div></div></section>`;
+  return `<section class="result-layout"><div class="graph-card glass-card"><div class="card-heading"><div><span class="section-kicker">01 / БОДИГРАФ</span><h3>9 центров · 36 каналов · 64 ворот</h3></div><div class="map-legend"><span><i class="legend-dot defined"></i>Определён</span><span><i class="legend-dot open"></i>Открыт</span></div></div><div class="bodygraph-stage"><svg class="bodygraph-svg" viewBox="0 0 800 1280" role="img" aria-label="Бодиграф с девятью центрами, 36 каналами и 64 воротами"><defs><linearGradient id="both-channel" x1="0" x2="1"><stop offset="0" stop-color="#9f263c"/><stop offset=".48" stop-color="#9f263c"/><stop offset=".52" stop-color="#26263a"/><stop offset="1" stop-color="#26263a"/></linearGradient><linearGradient id="defined-glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#dcd5f5" stop-opacity=".76"/><stop offset=".55" stop-color="#d5eaf0" stop-opacity=".63"/><stop offset="1" stop-color="#f5e1d8" stop-opacity=".58"/></linearGradient><linearGradient id="open-glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".72"/><stop offset="1" stop-color="#edf0f7" stop-opacity=".56"/></linearGradient></defs><g class="channel-layer">${channels}</g><g class="center-layer">${centers}</g><g class="gate-layer">${gates}</g></svg></div><div class="map-legend channel-legend"><span><i class="line-sample design"></i>Дизайн</span><span><i class="line-sample personality"></i>Личность</span><span><i class="line-sample both"></i>Обе активации</span></div><button class="copy-ai-button" type="button" data-copy-ai>Скопировать для ИИ <span>↗</span></button><span class="copy-ai-status" aria-live="polite"></span><div class="map-inspector" id="map-inspector"><span>КАРТА</span><b>Выбери центр, канал или активированные ворота</b><p>Закрашен центр — есть полный канал. Полоса канала показывает активированные ворота, даже если его второй конец открыт.</p></div></div></section>`;
 }
 
 function renderPlanetColumn(title, kind, items, chart) {
@@ -207,7 +251,9 @@ function renderResult(result, place, preliminary = false) {
     const [gates,centers]=CHANNELS[Number(path.dataset.channelIndex)];
     const channel=c.activeChannels.find(ch=>ch.gates.join('-')===gates.join('-'));
     const info=section.querySelector('#map-inspector');
-    info.innerHTML=`<span>КАНАЛ · ${channel?'СОБРАН':'НЕ СОБРАН'}</span><b>${gates.join('–')}</b><p>${escapeHtml(CHART_HELP.channel)}</p><p>Соединяет: ${centerMeta[centers[0]][0]} ↔ ${centerMeta[centers[1]][0]}.</p><p>${gates.map(g=>{const from=result.activations.filter(x=>x.gate===g);return `Ворота ${g}: ${from.length?from.map(x=>`${planetRu[x.planet]} · ${x.chart==='design'?'Дизайн':'Личность'}`).join(', '):'не активированы'}`}).join(' · ')}</p>`;
+    const activated=gates.filter(g=>result.activations.some(x=>x.gate===g));
+    const channelState=channel?'СОБРАН':activated.length===1?'АКТИВИРОВАНА ПОЛОВИНА':'НЕ СОБРАН';
+    info.innerHTML=`<span>КАНАЛ · ${channelState}</span><b>${gates.join('–')}</b><p>${escapeHtml(CHART_HELP.channel)}</p><p>Соединяет: ${centerMeta[centers[0]][0]} ↔ ${centerMeta[centers[1]][0]}.</p><p>${gates.map(g=>{const from=result.activations.filter(x=>x.gate===g);return `Ворота ${g}: ${from.length?from.map(x=>`${planetRu[x.planet]} · ${x.chart==='design'?'Дизайн':'Личность'}`).join(', '):'не активированы'}`}).join(' · ')}</p>`;
   }));
   section.querySelectorAll('[data-gate]').forEach(node=>node.addEventListener('click',()=>{
     const gate=Number(node.dataset.gate), items=result.activations.filter(x=>x.gate===gate);
@@ -216,6 +262,17 @@ function renderResult(result, place, preliminary = false) {
     const [gateTitle,gateText]=GATE_GUIDE[gate]||['Ворота','Описание для этих ворот пока отсутствует.'];
     section.querySelector('#map-inspector').innerHTML=`<span>ВОРОТА ${channel?'В СОБРАННОМ КАНАЛЕ':'ВИСЯЧИЕ'}</span><b>${gate} · ${escapeHtml(gateTitle)}</b><p>${escapeHtml(gateText)}</p><p>${items.map(item=>`${planetRu[item.planet]} · ${item.chart==='design'?'Дизайн':'Личность'} · линия ${item.line} (${LINE_GUIDE[item.line]?.[0]||''})`).join(' · ')}.</p><p>${channel?`Канал ${channel.gates.join('–')} · ${channel.centers.map(k=>centerMeta[k][0]).join(' ↔ ')}.`:escapeHtml(CHART_HELP.hanging)}</p>`;
   }));
+  const copyButton=section.querySelector('[data-copy-ai]');
+  const copyStatus=section.querySelector('.copy-ai-status');
+  copyButton.addEventListener('click',async()=>{
+    try {
+      await copyText(buildAiCopyText(result));
+      copyButton.innerHTML='Скопировано <span aria-hidden="true">✓</span>';
+      copyStatus.textContent='Данные и запрос для Gemini скопированы. Вставь их в чат.';
+    } catch(error) {
+      copyStatus.textContent=error.message||'Не удалось скопировать. Попробуй ещё раз.';
+    }
+  });
   bindActivationButtons(section,result);
   section.scrollIntoView({behavior:'smooth',block:'start'});
 }

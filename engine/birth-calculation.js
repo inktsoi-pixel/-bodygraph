@@ -1,7 +1,7 @@
-import { planetaryLongitudes, solarLongitude } from './ephemeris-browser.js?v=0.3.23';
-import { findDesignMoment } from './design-moment.js?v=0.3.23';
-import { makeActivations, combineActivations } from './activations.js?v=0.3.23';
-import { buildBodygraph } from './bodygraph-core.js?v=0.3.23';
+import { planetaryLongitudes, solarLongitude } from './ephemeris-browser.js?v=0.3.24';
+import { findDesignMoment } from './design-moment.js?v=0.3.24';
+import { makeActivations, combineActivations } from './activations.js?v=0.3.24';
+import { buildBodygraph } from './bodygraph-core.js?v=0.3.24';
 
 export function resolveBirthPlace(candidate) {
   if (!candidate || typeof candidate !== 'object') throw new Error('Выбери город из подсказок геобазы.');
