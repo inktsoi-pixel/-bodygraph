@@ -1,5 +1,5 @@
-import { resolveBirthPlace, localBirthToUtc, calculateFromUtc } from './engine/birth-calculation.js?v=0.3.13';
-import { CHANNELS, CENTERS } from './engine/bodygraph-core.js?v=0.3.13';
+import { resolveBirthPlace, localBirthToUtc, calculateFromUtc } from './engine/birth-calculation.js?v=0.3.14';
+import { CHANNELS, CENTERS } from './engine/bodygraph-core.js?v=0.3.14';
 
 const form = document.querySelector('#birth-form');
 const notice = document.querySelector('#notice');
