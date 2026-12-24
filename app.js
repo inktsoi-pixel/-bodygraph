@@ -1,6 +1,6 @@
-import { resolveBirthPlace, localBirthToUtc, calculateFromUtc } from './engine/birth-calculation.js?v=0.3.19';
-import { CHANNELS, CENTERS } from './engine/bodygraph-core.js?v=0.3.19';
-import { CENTER_SHAPES, GATE_POINTS, fixedChannelPath } from './engine/bodygraph-layout.js?v=0.3.19';
+import { resolveBirthPlace, localBirthToUtc, calculateFromUtc } from './engine/birth-calculation.js?v=0.3.20';
+import { CHANNELS, CENTERS } from './engine/bodygraph-core.js?v=0.3.20';
+import { CENTER_SHAPES, GATE_POINTS, fixedChannelPath } from './engine/bodygraph-layout.js?v=0.3.20';
 
 const form = document.querySelector('#birth-form');
 const notice = document.querySelector('#notice');

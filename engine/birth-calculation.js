@@ -1,7 +1,7 @@
-import { planetaryLongitudes, solarLongitude } from './ephemeris-browser.js?v=0.3.19';
-import { findDesignMoment } from './design-moment.js?v=0.3.19';
-import { makeActivations, combineActivations } from './activations.js?v=0.3.19';
-import { buildBodygraph } from './bodygraph-core.js?v=0.3.19';
+import { planetaryLongitudes, solarLongitude } from './ephemeris-browser.js?v=0.3.20';
+import { findDesignMoment } from './design-moment.js?v=0.3.20';
+import { makeActivations, combineActivations } from './activations.js?v=0.3.20';
+import { buildBodygraph } from './bodygraph-core.js?v=0.3.20';
 
 const NOMINATIM = 'https://nominatim.openstreetmap.org/search';
 
